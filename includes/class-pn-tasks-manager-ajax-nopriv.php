@@ -311,6 +311,12 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
                     }
 
                     if (!empty($user_id)) {
+                      // Authorization: only the account owner or an admin may update user meta
+                      if (!is_user_logged_in() || (intval($user_id) !== get_current_user_id() && !PN_TASKS_MANAGER_Functions_User::pn_tasks_manager_user_is_admin(get_current_user_id()))) {
+                        echo wp_json_encode(['error_key' => 'pn_tasks_manager_form_save_error_unauthorized', 'error_content' => esc_html(__('You are not authorized to perform this action.', 'pn-tasks-manager'))]);
+                        exit;
+                      }
+
                       foreach ($pn_tasks_manager_key_value as $pn_tasks_manager_key => $pn_tasks_manager_value) {
                         // Skip action and ajax type keys
                         if (in_array($pn_tasks_manager_key, ['action', 'pn_tasks_manager_ajax_nopriv_type'])) {
@@ -337,32 +343,46 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
                   if (empty($pn_tasks_manager_form_subtype) || in_array($pn_tasks_manager_form_subtype, ['post_new', 'post_edit', 'post_check'])) {
                     // For post_check, we don't need to create a new post or update title/description
                     if ($pn_tasks_manager_form_subtype !== 'post_check') {
+                      // Build correct field prefix: 'pn_tasks_task' → 'pn_tasks_manager_task'
+                      $field_prefix = str_replace('pn_tasks_', 'pn_tasks_manager_', $post_type);
+                      $title_key = $field_prefix . '_title';
+                      $description_key = $field_prefix . '_description';
+
                       if (empty($post_id)) {
                         // Allow any logged-in user to create a new post
                         if (is_user_logged_in()) {
                           $post_functions = new PN_TASKS_MANAGER_Functions_Post();
-                          $title_key = $post_type . '_title';
-                          $description_key = $post_type . '_description';
-                          $title = !empty($_POST[$title_key]) && isset($_POST[$title_key]) ? wp_kses_post(wp_unslash($_POST[$title_key])) : '';
-                          $description = !empty($_POST[$description_key]) && isset($_POST[$description_key]) ? wp_kses_post(wp_unslash($_POST[$description_key])) : '';
-                          
+                          $title = !empty($pn_tasks_manager_key_value[$title_key]) ? $pn_tasks_manager_key_value[$title_key] : '';
+                          $description = !empty($pn_tasks_manager_key_value[$description_key]) ? $pn_tasks_manager_key_value[$description_key] : '';
+
                           $post_id = $post_functions->pn_tasks_manager_insert_post($title, $description, '', sanitize_title($title), $post_type, 'publish', get_current_user_id());
                         }
                       }
 
                       if (!empty($post_id)) {
+                        // Authorization: only post owner or admin may update post meta
+                        if (!is_user_logged_in()) {
+                          echo wp_json_encode(['error_key' => 'pn_tasks_manager_form_save_error_unauthorized', 'error_content' => esc_html(__('You are not authorized to perform this action.', 'pn-tasks-manager'))]);
+                          exit;
+                        }
+                        $post_author_id = intval(get_post_field('post_author', $post_id));
+                        if (get_current_user_id() !== $post_author_id && !PN_TASKS_MANAGER_Functions_User::pn_tasks_manager_user_is_admin(get_current_user_id())) {
+                          echo wp_json_encode(['error_key' => 'pn_tasks_manager_form_save_error_unauthorized', 'error_content' => esc_html(__('You are not authorized to perform this action.', 'pn-tasks-manager'))]);
+                          exit;
+                        }
+
                         foreach ($pn_tasks_manager_key_value as $pn_tasks_manager_key => $pn_tasks_manager_value) {
-                          if ($pn_tasks_manager_key == $post_type . '_title') {
+                          if ($pn_tasks_manager_key === $title_key) {
                             wp_update_post([
                               'ID' => $post_id,
-                              'post_title' => esc_html($pn_tasks_manager_value),
+                              'post_title' => sanitize_text_field($pn_tasks_manager_value),
                             ]);
                           }
 
-                          if ($pn_tasks_manager_key == $post_type . '_description') {
+                          if ($pn_tasks_manager_key === $description_key) {
                             wp_update_post([
                               'ID' => $post_id,
-                              'post_content' => esc_html($pn_tasks_manager_value),
+                              'post_content' => wp_kses_post($pn_tasks_manager_value),
                             ]);
                           }
 
