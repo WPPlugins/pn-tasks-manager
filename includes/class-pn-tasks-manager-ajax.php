@@ -10,13 +10,15 @@
  * @subpackage pn-tasks-manager/includes
  * @author     Padres en la Nube
  */
-class PN_TASKS_MANAGER_Ajax {
+class PN_TASKS_MANAGER_Ajax
+{
   /**
    * Load ajax functions.
    *
    * @since    1.0.0
    */
-  public function pn_tasks_manager_ajax_server() {
+  public function pn_tasks_manager_ajax_server()
+  {
     $raw_action = isset($_POST['action']) ? wp_unslash($_POST['action']) : '';
     $posted_action = $raw_action !== '' ? sanitize_text_field($raw_action) : '';
     $raw_ajax_type = isset($_POST['pn_tasks_manager_ajax_type']) ? wp_unslash($_POST['pn_tasks_manager_ajax_type']) : '';
@@ -26,13 +28,13 @@ class PN_TASKS_MANAGER_Ajax {
     while (ob_get_level() > 0) {
       ob_end_clean();
     }
-    
+
     // Set proper headers for JSON response BEFORE any output
     if (!headers_sent()) {
       header('Content-Type: application/json; charset=utf-8');
       status_header(200); // Always return 200, errors are in JSON
     }
-    
+
     // Check if action matches (WordPress requires this)
     if ($posted_action !== 'pn_tasks_manager_ajax') {
       echo wp_json_encode([
@@ -41,7 +43,7 @@ class PN_TASKS_MANAGER_Ajax {
       ]);
       exit;
     }
-    
+
     if (array_key_exists('pn_tasks_manager_ajax_type', $_POST)) {
       // Always require nonce verification
       if (!array_key_exists('pn_tasks_manager_ajax_nonce', $_POST) || empty($_POST['pn_tasks_manager_ajax_nonce'])) {
@@ -55,7 +57,7 @@ class PN_TASKS_MANAGER_Ajax {
 
       $nonce_value = isset($_POST['pn_tasks_manager_ajax_nonce']) ? sanitize_text_field(wp_unslash($_POST['pn_tasks_manager_ajax_nonce'])) : '';
       $nonce_verified = wp_verify_nonce($nonce_value, 'pn-tasks-manager-nonce');
-      
+
       if (!$nonce_verified) {
         echo wp_json_encode([
           'error_key' => 'pn_tasks_manager_nonce_ajax_error_invalid',
@@ -67,7 +69,7 @@ class PN_TASKS_MANAGER_Ajax {
 
       $pn_tasks_manager_ajax_type = $sanitized_ajax_type;
 
-      $pn_tasks_manager_ajax_keys = !empty($_POST['pn_tasks_manager_ajax_keys']) && isset($_POST['pn_tasks_manager_ajax_keys']) ? array_map(function($key) {
+      $pn_tasks_manager_ajax_keys = !empty($_POST['pn_tasks_manager_ajax_keys']) && isset($_POST['pn_tasks_manager_ajax_keys']) ? array_map(function ($key) {
         return array(
           'id' => sanitize_key($key['id']),
           'node' => sanitize_key($key['node']),
@@ -77,18 +79,18 @@ class PN_TASKS_MANAGER_Ajax {
       }, wp_unslash($_POST['pn_tasks_manager_ajax_keys'])) : [];
 
       $pn_tasks_manager_task_id = !empty($_POST['pn_tasks_manager_task_id']) && isset($_POST['pn_tasks_manager_task_id']) ? PN_TASKS_MANAGER_Forms::pn_tasks_manager_sanitizer(wp_unslash($_POST['pn_tasks_manager_task_id'])) : 0;
-      
+
       $pn_tasks_manager_key_value = [];
 
       if (!empty($pn_tasks_manager_ajax_keys)) {
         foreach ($pn_tasks_manager_ajax_keys as $pn_tasks_manager_key) {
-          if (strpos((string)$pn_tasks_manager_key['id'], '[]') !== false) {
+          if (strpos((string) $pn_tasks_manager_key['id'], '[]') !== false) {
             $pn_tasks_manager_clear_key = str_replace('[]', '', $pn_tasks_manager_key['id']);
             ${$pn_tasks_manager_clear_key} = $pn_tasks_manager_key_value[$pn_tasks_manager_clear_key] = [];
 
             if (!empty($_POST[$pn_tasks_manager_clear_key]) && isset($_POST[$pn_tasks_manager_clear_key])) {
               $unslashed_array = wp_unslash($_POST[$pn_tasks_manager_clear_key]);
-              $sanitized_array = array_map(function($value) use ($pn_tasks_manager_key) {
+              $sanitized_array = array_map(function ($value) use ($pn_tasks_manager_key) {
                 return PN_TASKS_MANAGER_Forms::pn_tasks_manager_sanitizer(
                   $value,
                   $pn_tasks_manager_key['node'],
@@ -96,9 +98,10 @@ class PN_TASKS_MANAGER_Ajax {
                   $pn_tasks_manager_key['field_config']
                 );
               }, $unslashed_array);
-              
+
               // filter empty entries
-              $sanitized_array = array_filter($sanitized_array, function($v) { return $v !== '' && $v !== null; });
+              $sanitized_array = array_filter($sanitized_array, function ($v) {
+                return $v !== '' && $v !== null; });
               // generic normalization: ints if all numeric, unique, reindex
               $all_numeric = !empty($sanitized_array) && count(array_filter($sanitized_array, 'is_numeric')) === count($sanitized_array);
               if ($all_numeric) {
@@ -113,10 +116,10 @@ class PN_TASKS_MANAGER_Ajax {
             }
           } else {
             $sanitized_key = sanitize_key($pn_tasks_manager_key['id']);
-            $pn_tasks_manager_key_id = !empty($_POST[$sanitized_key]) && isset($_POST[$sanitized_key]) ? 
+            $pn_tasks_manager_key_id = !empty($_POST[$sanitized_key]) && isset($_POST[$sanitized_key]) ?
               PN_TASKS_MANAGER_Forms::pn_tasks_manager_sanitizer(
-                wp_unslash($_POST[$sanitized_key]), 
-                $pn_tasks_manager_key['node'], 
+                wp_unslash($_POST[$sanitized_key]),
+                $pn_tasks_manager_key['node'],
                 $pn_tasks_manager_key['type'],
                 $pn_tasks_manager_key['field_config']
               ) : '';
@@ -167,7 +170,8 @@ class PN_TASKS_MANAGER_Ajax {
           $processed = 0;
           foreach ($user_ids as $uid) {
             $user = get_userdata($uid);
-            if (!$user) continue;
+            if (!$user)
+              continue;
             if ($action_type === 'assign') {
               $user->add_role($role);
             } else {
@@ -233,8 +237,8 @@ class PN_TASKS_MANAGER_Ajax {
             'post_type' => 'pn_tasks_task',
             'post_status' => 'publish',
             'meta_query' => [
-              [ 'key' => 'pn_tasks_manager_task_completed', 'value' => 'on', 'compare' => '=' ],
-              [ 'key' => 'pn_tasks_manager_repeated_from', 'compare' => 'NOT EXISTS' ],
+              ['key' => 'pn_tasks_manager_task_completed', 'value' => 'on', 'compare' => '='],
+              ['key' => 'pn_tasks_manager_repeated_from', 'compare' => 'NOT EXISTS'],
             ],
           ];
 
@@ -249,7 +253,9 @@ class PN_TASKS_MANAGER_Ajax {
           foreach ($tasks as $tid) {
             // Use canonical owners resolver to include author and normalize formats
             $owners = $task_class->pn_tasks_manager_task_owners($tid);
-            if (!in_array(intval($user_id), array_map('intval', $owners), true)) { continue; }
+            if (!in_array(intval($user_id), array_map('intval', $owners), true)) {
+              continue;
+            }
 
             $hours = floatval(get_post_meta($tid, 'pn_tasks_manager_task_estimated_hours', true));
             $completed_at = get_post_meta($tid, 'pn_tasks_manager_task_completed_at', true);
@@ -266,7 +272,7 @@ class PN_TASKS_MANAGER_Ajax {
           }
 
           // Sort by completion time desc
-          usort($items, function($a, $b) {
+          usort($items, function ($a, $b) {
             return strtotime($b['completed_at']) <=> strtotime($a['completed_at']);
           });
 
@@ -274,23 +280,28 @@ class PN_TASKS_MANAGER_Ajax {
           ?>
           <div class="pn-tasks-manager-p-20">
             <h4 class="pn-tasks-manager-mb-20"><?php esc_html_e('Completed tasks', 'pn-tasks-manager'); ?></h4>
-            <?php if (empty($items)) : ?>
+            <?php if (empty($items)): ?>
               <p><?php esc_html_e('No completed tasks found for this user.', 'pn-tasks-manager'); ?></p>
-            <?php else : ?>
+            <?php else: ?>
               <ul class="pn-tasks-manager-list-style-none pn-tasks-manager-p-0">
-                <?php foreach ($items as $it) : ?>
+                <?php foreach ($items as $it): ?>
                   <li class="pn-tasks-manager-bordered pn-tasks-manager-border-radius-5 pn-tasks-manager-p-10 pn-tasks-manager-mb-10">
                     <div class="pn-tasks-manager-display-table pn-tasks-manager-width-100-percent">
                       <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-30-percent">
                         <strong><?php echo esc_html($it['title']); ?></strong>
                       </div>
-                      <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-40-percent pn-tasks-manager-text-align-right">
-                        <i class="material-icons-outlined pn-tasks-manager-font-size-20 pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">calendar_today</i>
-                        <small class="pn-tasks-manager-font-size-small"><?php echo esc_html(date_i18n(get_option('date_format') . ' ' . get_option('time_format'), strtotime($it['completed_at']))); ?></small>
+                      <div
+                        class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-40-percent pn-tasks-manager-text-align-right">
+                        <i
+                          class="material-icons-outlined pn-tasks-manager-font-size-20 pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">calendar_today</i>
+                        <small
+                          class="pn-tasks-manager-font-size-small"><?php echo esc_html(date_i18n(get_option('date_format') . ' ' . get_option('time_format'), strtotime($it['completed_at']))); ?></small>
                       </div>
                       <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-30-percent">
-                        <i class="material-icons-outlined pn-tasks-manager-font-size-20 pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">timer</i>
-                        <span class="pn-tasks-manager-mr-10"><?php echo esc_html(number_format((float)$it['hours'], 2)); ?> <?php esc_html_e('hours', 'pn-tasks-manager'); ?></span>
+                        <i
+                          class="material-icons-outlined pn-tasks-manager-font-size-20 pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">timer</i>
+                        <span class="pn-tasks-manager-mr-10"><?php echo esc_html(number_format((float) $it['hours'], 2)); ?>
+                          <?php esc_html_e('hours', 'pn-tasks-manager'); ?></span>
                       </div>
                   </li>
                 <?php endforeach; ?>
@@ -348,24 +359,24 @@ class PN_TASKS_MANAGER_Ajax {
             header('Content-Type: application/json; charset=utf-8');
             status_header(200);
           }
-          
+
           if (!empty($pn_tasks_manager_task_id)) {
             // Clean any existing output buffers
             while (ob_get_level() > 0) {
               ob_end_clean();
             }
-            
+
             try {
               // Clean any existing output buffers first
               while (ob_get_level() > 0) {
                 ob_end_clean();
               }
-              
+
               $plugin_post_type_taskpn = new PN_TASKS_MANAGER_Post_Type_Task();
-              
+
               // Call pn_tasks_manager_task_view - it uses its own output buffering internally
               $task_html = $plugin_post_type_taskpn->pn_tasks_manager_task_view(intval($pn_tasks_manager_task_id));
-              
+
               if (!empty($task_html) && strpos($task_html, 'error crítico') === false && strpos($task_html, 'critical error') === false && strpos($task_html, 'Ha habido un error crítico') === false) {
                 $response_payload = [
                   'error_key' => '',
@@ -376,14 +387,14 @@ class PN_TASKS_MANAGER_Ajax {
                   wp_send_json($response_payload);
                 } else {
                   echo wp_json_encode([
-                    'error_key' => 'pn_tasks_manager_task_view_error', 
-                    'error_content' => esc_html(__('An error occurred while encoding the response.', 'pn-tasks-manager')), 
+                    'error_key' => 'pn_tasks_manager_task_view_error',
+                    'error_content' => esc_html(__('An error occurred while encoding the response.', 'pn-tasks-manager')),
                   ]);
                 }
               } else {
                 echo wp_json_encode([
-                  'error_key' => 'pn_tasks_manager_task_view_error', 
-                  'error_content' => esc_html(__('An error occurred while showing the Task.', 'pn-tasks-manager')), 
+                  'error_key' => 'pn_tasks_manager_task_view_error',
+                  'error_content' => esc_html(__('An error occurred while showing the Task.', 'pn-tasks-manager')),
                 ]);
               }
             } catch (Exception $e) {
@@ -392,8 +403,8 @@ class PN_TASKS_MANAGER_Ajax {
                 ob_end_clean();
               }
               echo wp_json_encode([
-                'error_key' => 'pn_tasks_manager_task_view_error', 
-                'error_content' => esc_html(__('An error occurred while showing the Task.', 'pn-tasks-manager')), 
+                'error_key' => 'pn_tasks_manager_task_view_error',
+                'error_content' => esc_html(__('An error occurred while showing the Task.', 'pn-tasks-manager')),
               ]);
             } catch (Error $e) {
               // Clean any output buffer
@@ -401,16 +412,16 @@ class PN_TASKS_MANAGER_Ajax {
                 ob_end_clean();
               }
               echo wp_json_encode([
-                'error_key' => 'pn_tasks_manager_task_view_error', 
-                'error_content' => esc_html(__('An error occurred while showing the Task.', 'pn-tasks-manager')), 
+                'error_key' => 'pn_tasks_manager_task_view_error',
+                'error_content' => esc_html(__('An error occurred while showing the Task.', 'pn-tasks-manager')),
               ]);
             }
 
             exit;
-          }else{
+          } else {
             echo wp_json_encode([
-              'error_key' => 'pn_tasks_manager_task_view_error', 
-              'error_content' => esc_html(__('Task ID is required.', 'pn-tasks-manager')), 
+              'error_key' => 'pn_tasks_manager_task_view_error',
+              'error_content' => esc_html(__('Task ID is required.', 'pn-tasks-manager')),
             ]);
 
             exit;
@@ -419,20 +430,20 @@ class PN_TASKS_MANAGER_Ajax {
         case 'pn_tasks_manager_task_edit':
           // Check if the Task exists
           $pn_tasks_manager_task = get_post($pn_tasks_manager_task_id);
-          
+
 
           if (!empty($pn_tasks_manager_task_id)) {
             $plugin_post_type_taskpn = new PN_TASKS_MANAGER_Post_Type_Task();
             echo wp_json_encode([
-              'error_key' => '', 
-              'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_edit($pn_tasks_manager_task_id), 
+              'error_key' => '',
+              'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_edit($pn_tasks_manager_task_id),
             ]);
 
             exit;
-          }else{
+          } else {
             echo wp_json_encode([
-              'error_key' => 'pn_tasks_manager_task_edit_error', 
-              'error_content' => esc_html(__('An error occurred while showing the Task.', 'pn-tasks-manager')), 
+              'error_key' => 'pn_tasks_manager_task_edit_error',
+              'error_content' => esc_html(__('An error occurred while showing the Task.', 'pn-tasks-manager')),
             ]);
 
             exit;
@@ -450,8 +461,8 @@ class PN_TASKS_MANAGER_Ajax {
           $plugin_post_type_taskpn = new PN_TASKS_MANAGER_Post_Type_Task();
 
           echo wp_json_encode([
-            'error_key' => '', 
-            'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_new($pn_tasks_manager_task_id), 
+            'error_key' => '',
+            'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_new($pn_tasks_manager_task_id),
           ]);
 
           exit;
@@ -462,35 +473,35 @@ class PN_TASKS_MANAGER_Ajax {
             header('Content-Type: application/json; charset=utf-8');
             status_header(200);
           }
-          
+
           if (!empty($pn_tasks_manager_task_id)) {
             // Clean any existing output buffers
             while (ob_get_level() > 0) {
               ob_end_clean();
             }
-            
+
             try {
               $plugin_post_type_taskpn = new PN_TASKS_MANAGER_Post_Type_Task();
               $task_html = $plugin_post_type_taskpn->pn_tasks_manager_task_check(intval($pn_tasks_manager_task_id));
-              
+
               if (!empty($task_html)) {
                 $response_payload = [
                   'error_key' => '',
                   'html' => $task_html,
                 ];
-                
+
                 if (wp_json_encode($response_payload) !== false) {
                   wp_send_json($response_payload);
                 } else {
                   echo wp_json_encode([
-                    'error_key' => 'pn_tasks_manager_task_check_error', 
-                    'error_content' => esc_html(__('An error occurred while encoding the response.', 'pn-tasks-manager')), 
+                    'error_key' => 'pn_tasks_manager_task_check_error',
+                    'error_content' => esc_html(__('An error occurred while encoding the response.', 'pn-tasks-manager')),
                   ]);
                 }
               } else {
                 echo wp_json_encode([
-                  'error_key' => 'pn_tasks_manager_task_check_error', 
-                  'error_content' => esc_html(__('An error occurred while checking the Task.', 'pn-tasks-manager')), 
+                  'error_key' => 'pn_tasks_manager_task_check_error',
+                  'error_content' => esc_html(__('An error occurred while checking the Task.', 'pn-tasks-manager')),
                 ]);
               }
             } catch (Exception $e) {
@@ -498,24 +509,24 @@ class PN_TASKS_MANAGER_Ajax {
                 ob_end_clean();
               }
               echo wp_json_encode([
-                'error_key' => 'pn_tasks_manager_task_check_error', 
-                'error_content' => esc_html(__('An error occurred while checking the Task.', 'pn-tasks-manager')), 
+                'error_key' => 'pn_tasks_manager_task_check_error',
+                'error_content' => esc_html(__('An error occurred while checking the Task.', 'pn-tasks-manager')),
               ]);
             } catch (Error $e) {
               while (ob_get_level() > 0) {
                 ob_end_clean();
               }
               echo wp_json_encode([
-                'error_key' => 'pn_tasks_manager_task_check_error', 
-                'error_content' => esc_html(__('An error occurred while checking the Task.', 'pn-tasks-manager')), 
+                'error_key' => 'pn_tasks_manager_task_check_error',
+                'error_content' => esc_html(__('An error occurred while checking the Task.', 'pn-tasks-manager')),
               ]);
             }
 
             exit;
-          }else{
+          } else {
             echo wp_json_encode([
-              'error_key' => 'pn_tasks_manager_task_check_error', 
-              'error_content' => esc_html(__('Task ID is required.', 'pn-tasks-manager')), 
+              'error_key' => 'pn_tasks_manager_task_check_error',
+              'error_content' => esc_html(__('Task ID is required.', 'pn-tasks-manager')),
             ]);
 
             exit;
@@ -525,19 +536,19 @@ class PN_TASKS_MANAGER_Ajax {
           if (!empty($pn_tasks_manager_task_id)) {
             $plugin_post_type_post = new PN_TASKS_MANAGER_Functions_Post();
             $plugin_post_type_post->pn_tasks_manager_duplicate_post($pn_tasks_manager_task_id, 'publish');
-            
+
             $plugin_post_type_taskpn = new PN_TASKS_MANAGER_Post_Type_Task();
             $orderby = isset($_POST['orderby']) ? sanitize_text_field(wp_unslash($_POST['orderby'])) : 'date';
             echo wp_json_encode([
-              'error_key' => '', 
-              'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_list($orderby), 
+              'error_key' => '',
+              'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_list($orderby),
             ]);
 
             exit;
-          }else{
+          } else {
             echo wp_json_encode([
-              'error_key' => 'pn_tasks_manager_task_duplicate_error', 
-              'error_content' => esc_html(__('An error occurred while duplicating the Task.', 'pn-tasks-manager')), 
+              'error_key' => 'pn_tasks_manager_task_duplicate_error',
+              'error_content' => esc_html(__('An error occurred while duplicating the Task.', 'pn-tasks-manager')),
             ]);
 
             exit;
@@ -550,15 +561,15 @@ class PN_TASKS_MANAGER_Ajax {
             $plugin_post_type_taskpn = new PN_TASKS_MANAGER_Post_Type_Task();
             $orderby = isset($_POST['orderby']) ? sanitize_text_field(wp_unslash($_POST['orderby'])) : 'date';
             echo wp_json_encode([
-              'error_key' => '', 
-              'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_list($orderby), 
+              'error_key' => '',
+              'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_list($orderby),
             ]);
 
             exit;
-          }else{
+          } else {
             echo wp_json_encode([
-              'error_key' => 'pn_tasks_manager_task_remove_error', 
-              'error_content' => esc_html(__('An error occurred while removing the Task.', 'pn-tasks-manager')), 
+              'error_key' => 'pn_tasks_manager_task_remove_error',
+              'error_content' => esc_html(__('An error occurred while removing the Task.', 'pn-tasks-manager')),
             ]);
 
             exit;
@@ -568,8 +579,8 @@ class PN_TASKS_MANAGER_Ajax {
           $orderby = isset($_POST['orderby']) ? sanitize_text_field(wp_unslash($_POST['orderby'])) : 'date';
           $plugin_post_type_taskpn = new PN_TASKS_MANAGER_Post_Type_Task();
           echo wp_json_encode([
-            'error_key' => '', 
-            'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_list($orderby), 
+            'error_key' => '',
+            'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_list($orderby),
           ]);
 
           exit;
@@ -577,8 +588,8 @@ class PN_TASKS_MANAGER_Ajax {
         case 'pn_tasks_manager_task_share':
           $plugin_post_type_taskpn = new PN_TASKS_MANAGER_Post_Type_Task();
           echo wp_json_encode([
-            'error_key' => '', 
-            'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_share(), 
+            'error_key' => '',
+            'html' => $plugin_post_type_taskpn->pn_tasks_manager_task_share(),
           ]);
 
           exit;
@@ -589,12 +600,12 @@ class PN_TASKS_MANAGER_Ajax {
           $calendar_month = !empty($_POST['calendar_month']) ? intval(wp_unslash($_POST['calendar_month'])) : gmdate('m');
           $calendar_day = !empty($_POST['calendar_day']) ? intval(wp_unslash($_POST['calendar_day'])) : gmdate('d');
           $hide_others = !empty($_POST['hide_others']) ? (bool) intval(wp_unslash($_POST['hide_others'])) : false;
-          
+
           $plugin_calendar = new PN_TASKS_MANAGER_Calendar();
           $calendar_html = $plugin_calendar->pn_tasks_manager_calendar_render_view_content($calendar_view, $calendar_year, $calendar_month, $calendar_day, $hide_others);
-          
+
           echo wp_json_encode([
-            'error_key' => '', 
+            'error_key' => '',
             'html' => $calendar_html,
             'view' => $calendar_view,
             'year' => $calendar_year,
@@ -602,6 +613,111 @@ class PN_TASKS_MANAGER_Ajax {
             'day' => $calendar_day,
             'hide_others' => $hide_others ? 1 : 0
           ]);
+
+          exit;
+          break;
+        case 'pn_tasks_manager_appointment_view':
+          $appointment_id = !empty($_POST['appointment_id']) ? intval(wp_unslash($_POST['appointment_id'])) : 0;
+
+          if (empty($appointment_id)) {
+            echo wp_json_encode([
+              'error_key' => 'pn_tasks_manager_appointment_view_no_id',
+              'error_content' => esc_html(__('No appointment ID provided.', 'pn-tasks-manager')),
+            ]);
+            exit;
+          }
+
+          // Get appointment data
+          if (class_exists('PN_TASKS_MANAGER_Appointment_Manager')) {
+            $appointment_manager = new PN_TASKS_MANAGER_Appointment_Manager();
+            $appointment = $appointment_manager->pn_tasks_manager_get_appointment($appointment_id);
+
+            if (is_wp_error($appointment)) {
+              echo wp_json_encode([
+                'error_key' => 'pn_tasks_manager_appointment_not_found',
+                'error_content' => esc_html(__('Appointment not found.', 'pn-tasks-manager')),
+              ]);
+              exit;
+            }
+
+            // Check permissions
+            $current_user_id = get_current_user_id();
+            $is_admin = current_user_can('administrator') || current_user_can('manage_options');
+            $user = wp_get_current_user();
+            $is_owner = $current_user_id > 0 && $user && $user->user_email === $appointment['user_email'];
+
+            if (!$is_admin && !$is_owner) {
+              echo wp_json_encode([
+                'error_key' => 'pn_tasks_manager_appointment_view_no_permission',
+                'error_content' => esc_html(__('You do not have permission to view this appointment.', 'pn-tasks-manager')),
+              ]);
+              exit;
+            }
+
+            // Generate HTML for appointment details
+            ob_start();
+            ?>
+            <div class="pn-tasks-manager-appointment-details">
+              <button class="pn-tasks-manager-popup-close-wrapper"><i class="material-icons-outlined">close</i></button>
+              <div class="pn-tasks-manager-p-30">
+                <h3><?php esc_html_e('Appointment Details', 'pn-tasks-manager'); ?></h3>
+                <div class="pn-tasks-manager-appointment-info">
+                  <div class="pn-tasks-manager-appointment-info-row">
+                    <strong><?php esc_html_e('Date:', 'pn-tasks-manager'); ?></strong>
+                    <span><?php echo esc_html(date_i18n(get_option('date_format'), strtotime($appointment['date']))); ?></span>
+                  </div>
+                  <div class="pn-tasks-manager-appointment-info-row">
+                    <strong><?php esc_html_e('Time:', 'pn-tasks-manager'); ?></strong>
+                    <span><?php echo esc_html($appointment['start_time']); ?> -
+                      <?php echo esc_html($appointment['end_time']); ?></span>
+                  </div>
+                  <div class="pn-tasks-manager-appointment-info-row">
+                    <strong><?php esc_html_e('Duration:', 'pn-tasks-manager'); ?></strong>
+                    <span><?php echo esc_html($appointment['duration']); ?>
+                      <?php esc_html_e('minutes', 'pn-tasks-manager'); ?></span>
+                  </div>
+                  <div class="pn-tasks-manager-appointment-info-row">
+                    <strong><?php esc_html_e('Name:', 'pn-tasks-manager'); ?></strong>
+                    <span><?php echo esc_html($appointment['user_name']); ?></span>
+                  </div>
+                  <div class="pn-tasks-manager-appointment-info-row">
+                    <strong><?php esc_html_e('Email:', 'pn-tasks-manager'); ?></strong>
+                    <span><?php echo esc_html($appointment['user_email']); ?></span>
+                  </div>
+                  <?php if (!empty($appointment['user_phone'])): ?>
+                    <div class="pn-tasks-manager-appointment-info-row">
+                      <strong><?php esc_html_e('Phone:', 'pn-tasks-manager'); ?></strong>
+                      <span><?php echo esc_html($appointment['user_phone']); ?></span>
+                    </div>
+                  <?php endif; ?>
+                  <?php if (!empty($appointment['notes'])): ?>
+                    <div class="pn-tasks-manager-appointment-info-row">
+                      <strong><?php esc_html_e('Notes:', 'pn-tasks-manager'); ?></strong>
+                      <span><?php echo nl2br(esc_html($appointment['notes'])); ?></span>
+                    </div>
+                  <?php endif; ?>
+                  <div class="pn-tasks-manager-appointment-info-row">
+                    <strong><?php esc_html_e('Status:', 'pn-tasks-manager'); ?></strong>
+                    <span class="pn-tasks-manager-appointment-status-<?php echo esc_attr($appointment['status']); ?>">
+                      <?php echo esc_html(ucfirst($appointment['status'])); ?>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <?php
+            $html = ob_get_clean();
+
+            echo wp_json_encode([
+              'error_key' => '',
+              'html' => $html,
+            ]);
+          } else {
+            echo wp_json_encode([
+              'error_key' => 'pn_tasks_manager_appointment_manager_not_found',
+              'error_content' => esc_html(__('Appointment manager class not found.', 'pn-tasks-manager')),
+            ]);
+          }
 
           exit;
           break;
@@ -633,7 +749,7 @@ class PN_TASKS_MANAGER_Ajax {
 
           // Create new term
           $term_result = wp_insert_term($term_name, $taxonomy);
-          
+
           if (is_wp_error($term_result)) {
             wp_send_json_error(['message' => $term_result->get_error_message()]);
           }
@@ -676,10 +792,10 @@ class PN_TASKS_MANAGER_Ajax {
           $block_content = '<!-- wp:' . esc_attr($block_name) . ' /-->';
 
           $post_id = wp_insert_post([
-            'post_title'   => $page_title,
+            'post_title' => $page_title,
             'post_content' => $block_content,
-            'post_status'  => 'publish',
-            'post_type'    => 'page',
+            'post_status' => 'publish',
+            'post_type' => 'page',
           ]);
 
           if (is_wp_error($post_id)) {
@@ -730,10 +846,266 @@ class PN_TASKS_MANAGER_Ajax {
           ]);
           exit;
           break;
+        case 'pn_tasks_manager_settings_export':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'permission_denied']);
+            exit;
+          }
+
+          $settings = new PN_TASKS_MANAGER_Settings();
+          $options = $settings->pn_tasks_manager_get_options();
+          $export = [];
+
+          foreach ($options as $key => $config) {
+            if (!isset($config['input']) || in_array($config['input'], ['html_multi']))
+              continue;
+            if (isset($config['type']) && in_array($config['type'], ['nonce', 'submit']))
+              continue;
+            if (isset($config['section']))
+              continue;
+
+            $value = get_option($key, '');
+            if ($value !== '') {
+              $export[$key] = $value;
+            }
+          }
+
+          echo wp_json_encode(['error_key' => '', 'settings' => $export]);
+          exit;
+          break;
+
+        case 'pn_tasks_manager_settings_import':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'permission_denied']);
+            exit;
+          }
+
+          $raw = isset($_POST['settings']) ? wp_unslash($_POST['settings']) : '';
+          $import = json_decode($raw, true);
+
+          if (!is_array($import) || empty($import)) {
+            echo wp_json_encode(['error_key' => 'invalid_data', 'error_content' => 'Invalid settings data.']);
+            exit;
+          }
+
+          $settings = new PN_TASKS_MANAGER_Settings();
+          $options = $settings->pn_tasks_manager_get_options();
+          $allowed = array_keys($options);
+          $count = 0;
+
+          foreach ($import as $key => $value) {
+            if (in_array($key, $allowed)) {
+              update_option($key, sanitize_text_field($value));
+              $count++;
+            }
+          }
+
+          echo wp_json_encode(['error_key' => '', 'count' => $count]);
+          exit;
+          break;
+
+        case 'pn_tm_install_plugin':
+          if (!current_user_can('install_plugins')) {
+            echo wp_json_encode(['error_key' => 'permission_denied']);
+            exit;
+          }
+
+          $slug = isset($_POST['slug']) ? sanitize_text_field($_POST['slug']) : '';
+          $allowed_slugs = ['pn-customers-manager', 'mailpn', 'userspn', 'pn-cookies-manager'];
+
+          if (!in_array($slug, $allowed_slugs, true)) {
+            echo wp_json_encode(['error_key' => 'invalid_slug']);
+            exit;
+          }
+
+          include_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+          include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+          include_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+          $api = plugins_api('plugin_information', [
+            'slug' => $slug,
+            'fields' => ['sections' => false],
+          ]);
+
+          if (is_wp_error($api)) {
+            echo wp_json_encode(['error_key' => 'api_error', 'error_content' => $api->get_error_message()]);
+            exit;
+          }
+
+          $upgrader = new Plugin_Upgrader(new WP_Ajax_Upgrader_Skin());
+          $result = $upgrader->install($api->download_link);
+
+          if (is_wp_error($result)) {
+            echo wp_json_encode(['error_key' => 'install_error', 'error_content' => $result->get_error_message()]);
+            exit;
+          }
+
+          if ($result === false) {
+            echo wp_json_encode(['error_key' => 'install_failed', 'error_content' => 'Installation failed.']);
+            exit;
+          }
+
+          echo wp_json_encode(['error_key' => '']);
+          exit;
+          break;
+
+        case 'pn_tm_activate_plugin':
+          if (!current_user_can('activate_plugins')) {
+            echo wp_json_encode(['error_key' => 'permission_denied']);
+            exit;
+          }
+
+          $slug = isset($_POST['slug']) ? sanitize_text_field($_POST['slug']) : '';
+          $plugin_files = [
+            'pn-customers-manager' => 'pn-customers-manager/pn-customers-manager.php',
+            'mailpn' => 'mailpn/mailpn.php',
+            'userspn' => 'userspn/userspn.php',
+            'pn-cookies-manager' => 'pn-cookies-manager/pn-cookies-manager.php',
+          ];
+
+          if (!isset($plugin_files[$slug])) {
+            echo wp_json_encode(['error_key' => 'invalid_slug']);
+            exit;
+          }
+
+          $plugin_file = $plugin_files[$slug];
+          $result = activate_plugin($plugin_file);
+
+          if (is_wp_error($result)) {
+            echo wp_json_encode(['error_key' => 'activate_error', 'error_content' => $result->get_error_message()]);
+            exit;
+          }
+
+          echo wp_json_encode(['error_key' => '']);
+          exit;
+          break;
+
+        case 'get_booking_custom_fields':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['success' => false, 'message' => __('Permission denied.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $booking_instance = isset($_POST['booking_instance']) ? sanitize_text_field(wp_unslash($_POST['booking_instance'])) : '';
+
+          if (empty($booking_instance)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid booking instance.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $fields_json = get_option('pn_tasks_manager_booking_fields_' . $booking_instance, '[]');
+          $fields = json_decode($fields_json, true);
+
+          if (!is_array($fields)) {
+            $fields = [];
+          }
+
+          echo wp_json_encode(['success' => true, 'fields' => $fields]);
+          exit;
+          break;
+
+        case 'save_booking_custom_fields':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['success' => false, 'message' => __('Permission denied.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $booking_instance = isset($_POST['booking_instance']) ? sanitize_text_field(wp_unslash($_POST['booking_instance'])) : '';
+          $fields_data = isset($_POST['fields']) ? wp_unslash($_POST['fields']) : '[]';
+
+          if (empty($booking_instance)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid booking instance.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Validate JSON
+          $fields = json_decode($fields_data, true);
+          if (!is_array($fields)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid fields data.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Save to database
+          update_option('pn_tasks_manager_booking_fields_' . $booking_instance, wp_json_encode($fields));
+
+          echo wp_json_encode(['success' => true, 'message' => __('Custom fields saved successfully.', 'pn-tasks-manager')]);
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_fetch_holidays':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['success' => false, 'message' => __('Permission denied.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $country = isset($_POST['country']) ? sanitize_text_field(wp_unslash($_POST['country'])) : 'US';
+          $year = isset($_POST['year']) ? absint(wp_unslash($_POST['year'])) : gmdate('Y');
+
+          $api_url = 'https://date.nager.at/api/v3/PublicHolidays/' . $year . '/' . $country;
+          $response = wp_remote_get($api_url, ['timeout' => 15]);
+
+          if (is_wp_error($response)) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => __('Failed to connect to holidays API: ', 'pn-tasks-manager') . $response->get_error_message()
+            ]);
+            exit;
+          }
+
+          $response_code = wp_remote_retrieve_response_code($response);
+          if ($response_code !== 200) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => sprintf(__('API returned error code: %d', 'pn-tasks-manager'), $response_code)
+            ]);
+            exit;
+          }
+
+          $holidays_data = json_decode(wp_remote_retrieve_body($response), true);
+          if (empty($holidays_data) || !is_array($holidays_data)) {
+            echo wp_json_encode(['success' => false, 'message' => __('No holidays found for this country.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $formatted_holidays = [];
+          foreach ($holidays_data as $holiday) {
+            if (isset($holiday['date'])) {
+              $formatted_holidays[$holiday['date']] = [
+                'name' => isset($holiday['localName']) && !empty($holiday['localName']) ? $holiday['localName'] : $holiday['name'],
+                'all_day' => true,
+                'custom' => false,
+              ];
+            }
+          }
+
+          $existing_holidays_json = get_option('pn_tasks_manager_booking_holidays', '{}');
+          $existing_holidays = json_decode($existing_holidays_json, true);
+          if (!is_array($existing_holidays)) {
+            $existing_holidays = [];
+          }
+          $merged_holidays = array_merge($existing_holidays, $formatted_holidays);
+          update_option('pn_tasks_manager_booking_holidays', wp_json_encode($merged_holidays));
+
+          echo wp_json_encode([
+            'success' => true,
+            'holidays' => $merged_holidays,
+            'message' => sprintf(__('Successfully imported %d holidays.', 'pn-tasks-manager'), count($formatted_holidays))
+          ]);
+          exit;
+          break;
       }
 
       echo wp_json_encode([
-        'error_key' => 'pn_tasks_manager_save_error', 
+        'error_key' => 'pn_tasks_manager_save_error',
       ]);
 
       exit;
@@ -745,7 +1117,8 @@ class PN_TASKS_MANAGER_Ajax {
    * 
    * @since    1.0.0
    */
-  public function pn_tasks_manager_create_taxonomy_term_ajax() {
+  public function pn_tasks_manager_create_taxonomy_term_ajax()
+  {
     // Set proper headers for JSON response
     if (!headers_sent()) {
       header('Content-Type: application/json; charset=utf-8');
@@ -779,7 +1152,7 @@ class PN_TASKS_MANAGER_Ajax {
 
     // Create new term
     $term_result = wp_insert_term($term_name, $taxonomy);
-    
+
     if (is_wp_error($term_result)) {
       wp_send_json_error(['message' => $term_result->get_error_message()]);
     }

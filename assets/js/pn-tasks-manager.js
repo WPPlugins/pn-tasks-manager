@@ -181,19 +181,34 @@
   }
 
   window.pn_tasks_manager_form_update = function (){
-    $('.pn-tasks-manager-field[data-pn-tasks-manager-parent-option]').closest('.pn-tasks-manager-input-wrapper').addClass('pn-tasks-manager-display-none');
+    // Hide all fields with parent-option by default
+    var fieldsToHide = $('.pn-tasks-manager-field[data-pn-tasks-manager-parent-option]');
+    fieldsToHide.closest('.pn-tasks-manager-input-wrapper').addClass('pn-tasks-manager-display-none');
 
-    $('.pn-tasks-manager-field[data-pn-tasks-manager-parent~="this"]').each(function(index_parent, element_parent) {
+    // Find all parent fields
+    var parentFields = $('.pn-tasks-manager-field[data-pn-tasks-manager-parent~="this"]');
+
+    parentFields.each(function(index_parent, element_parent) {
       var parent_this = $(this);
+      var parentId = parent_this.attr('id');
+      var isCheckbox = parent_this.hasClass('pn-tasks-manager-checkbox');
+      var isChecked = parent_this.is(':checked');
 
-      $('.pn-tasks-manager-field[data-pn-tasks-manager-parent~=' + parent_this.attr('id') + ']').each(function(index, element) {
-        if (parent_this.hasClass('pn-tasks-manager-checkbox')) {
-          if (parent_this.is(':checked') && $(this).attr('data-pn-tasks-manager-parent-option') == 'on') {
-            $(this).closest('.pn-tasks-manager-input-wrapper').removeClass('pn-tasks-manager-display-none');
+      // Find child fields
+      var childFields = $('.pn-tasks-manager-field[data-pn-tasks-manager-parent~=' + parentId + ']');
+
+      childFields.each(function(index, element) {
+        var childField = $(this);
+        var parentOption = childField.attr('data-pn-tasks-manager-parent-option');
+
+        if (isCheckbox) {
+          if (isChecked && parentOption == 'on') {
+            childField.closest('.pn-tasks-manager-input-wrapper').removeClass('pn-tasks-manager-display-none');
           }
         } else {
-          if (parent_this.val() == $(this).attr('data-pn-tasks-manager-parent-option')) {
-            $(this).closest('.pn-tasks-manager-input-wrapper').removeClass('pn-tasks-manager-display-none');
+          var parentValue = parent_this.val();
+          if (parentValue == parentOption) {
+            childField.closest('.pn-tasks-manager-input-wrapper').removeClass('pn-tasks-manager-display-none');
           }
         }
       });
@@ -406,11 +421,18 @@
 
       if (pn_tasks_manager_action.popup != '') {
         $(window).on('load', function(e) {
+          var isLoggedIn = $('body').hasClass('pn-tasks-manager-body-logged-in');
+          var requestedTab = pn_tasks_manager_action.tab;
+
+          if (requestedTab === 'register' && isLoggedIn) {
+            return;
+          }
+
           PN_TASKS_MANAGER_Popups.open($('#' + pn_tasks_manager_action.popup));
 
-          if (typeof pn_tasks_manager_action.tab != '') {
-            $('.userspn-tab-links[data-userspn-id="userspn-tab-' + pn_tasks_manager_action.tab + '"]').click();
-            $('#userspn-' + pn_tasks_manager_action.tab + ' input#userspn_email').focus();
+          if (requestedTab && requestedTab != '') {
+            $('.userspn-tab-links[data-userspn-id="userspn-tab-' + requestedTab + '"]').click();
+            $('#userspn-' + requestedTab + ' input#userspn_email').focus();
           } else {
             $('.userspn-tab-links[data-userspn-id="userspn-tab-login"]').click();
             $('#userspn-login input#user_login').focus();

@@ -21,26 +21,34 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
     while (ob_get_level() > 0) {
       ob_end_clean();
     }
-    
+
     // Set proper headers for JSON response first
     if (!headers_sent()) {
       header('Content-Type: application/json; charset=utf-8');
       status_header(200); // Always return 200, errors are in JSON
     }
-    
+
     // Check if this is a public viewing request (allow without nonce for public viewing)
-    $is_public_view = isset($_POST['pn_tasks_manager_ajax_nopriv_type']) && in_array(
-      sanitize_text_field(wp_unslash($_POST['pn_tasks_manager_ajax_nopriv_type'])), 
-      ['pn_tasks_manager_task_view', 'pn_tasks_manager_calendar_view']
-    );
-    
+    $ajax_type = isset($_POST['pn_tasks_manager_ajax_nopriv_type']) ? sanitize_text_field(wp_unslash($_POST['pn_tasks_manager_ajax_nopriv_type'])) : '';
+
+    $public_types = [
+      'pn_tasks_manager_task_view',
+      'pn_tasks_manager_calendar_view',
+      'pn_tasks_manager_booking_get_date_availability',
+      'pn_tasks_manager_booking_get_slots',
+      'pn_tasks_manager_booking_get_appointment',
+      'pn_tasks_manager_booking_cancel'
+    ];
+
+    $is_public_view = in_array($ajax_type, $public_types);
+
     if (array_key_exists('pn_tasks_manager_ajax_nopriv_type', $_POST)) {
       // For public views (task view, calendar view), nonce is optional
       if (!$is_public_view) {
         if (!array_key_exists('pn_tasks_manager_ajax_nopriv_nonce', $_POST) || empty($_POST['pn_tasks_manager_ajax_nopriv_nonce'])) {
           echo wp_json_encode([
             'error_key' => 'pn_tasks_manager_nonce_ajax_nopriv_error_required',
-            'error_content' => esc_html(__('Security check failed: Nonce is required.', 'pn-tasks-manager')),
+            'error_content' => esc_html(__('Security check failed: Nonce is required.', 'pn-tasks-manager'))
           ]);
 
           exit;
@@ -336,7 +344,7 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
                     }
                   }
 
-                  do_action('pn_tasks_manager_form_save', $user_id, $pn_tasks_manager_key_value, $pn_tasks_manager_form_type, $pn_tasks_manager_form_subtype);
+                  do_action('pn_tasks_manager_form_save', $user_id, $pn_tasks_manager_key_value, $pn_tasks_manager_form_type, $pn_tasks_manager_form_subtype, '');
                   break;
                 case 'post':
                  
@@ -458,7 +466,7 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
                     }
                   }
 
-                  do_action('pn_tasks_manager_form_save', 0, $pn_tasks_manager_key_value, $pn_tasks_manager_form_type, $pn_tasks_manager_form_subtype);
+                  do_action('pn_tasks_manager_form_save', 0, $pn_tasks_manager_key_value, $pn_tasks_manager_form_type, $pn_tasks_manager_form_subtype, '');
                   break;
               }
 
@@ -483,6 +491,324 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
           }else{
             echo wp_json_encode(['error_key' => 'pn_tasks_manager_form_save_error', ]);exit;
           }
+          break;
+
+        case 'pn_tasks_manager_booking_get_date_availability':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          $start_date = isset($_POST['start_date']) ? sanitize_text_field(wp_unslash($_POST['start_date'])) : '';
+          $end_date = isset($_POST['end_date']) ? sanitize_text_field(wp_unslash($_POST['end_date'])) : '';
+
+          $availability = PN_TASKS_MANAGER_Appointment_Availability::pn_tasks_manager_get_date_availability($start_date, $end_date);
+
+          echo wp_json_encode(['success' => true, 'data' => $availability]);
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_get_slots':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
+          $slots = PN_TASKS_MANAGER_Appointment_Availability::pn_tasks_manager_get_available_slots($date);
+
+          echo wp_json_encode(['success' => true, 'data' => $slots]);
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_check_existing':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
+
+          if (empty($email) || !is_email($email)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid email address.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Get appointments for this email
+          if (class_exists('PN_TASKS_MANAGER_Appointment_Manager')) {
+            $appointment_manager = new PN_TASKS_MANAGER_Appointment_Manager();
+            $appointments = $appointment_manager->pn_tasks_manager_get_appointments_by_email($email);
+
+            // Filter only confirmed appointments in the future
+            $active_appointments = [];
+            $current_time = current_time('timestamp');
+
+            foreach ($appointments as $appointment_id) {
+              $appointment = $appointment_manager->pn_tasks_manager_get_appointment($appointment_id);
+              if (!is_wp_error($appointment) && $appointment['status'] === 'confirmed') {
+                $appointment_date = $appointment['date'];
+                $appointment_start_time = $appointment['start_time'];
+
+                // Create timestamp for appointment start
+                $appointment_datetime = strtotime($appointment_date . ' ' . $appointment_start_time);
+
+                // Only include appointments that haven't started yet
+                if ($appointment_datetime >= $current_time) {
+                  $active_appointments[] = [
+                    'id' => $appointment_id,
+                    'date' => $appointment['date'],
+                    'start_time' => $appointment['start_time'],
+                    'end_time' => $appointment['end_time'],
+                    'duration' => $appointment['duration'],
+                    'user_name' => $appointment['user_name'],
+                    'notes' => $appointment['notes']
+                  ];
+                }
+              }
+            }
+
+            echo wp_json_encode([
+              'success' => true,
+              'has_appointments' => count($active_appointments) > 0,
+              'appointments' => $active_appointments
+            ]);
+          } else {
+            echo wp_json_encode(['success' => false, 'message' => __('Appointment manager not available.', 'pn-tasks-manager')]);
+          }
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_get_appointment':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          $appointment_id = isset($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0;
+          $token = isset($_POST['token']) ? sanitize_text_field(wp_unslash($_POST['token'])) : '';
+
+          if (empty($appointment_id)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid appointment ID.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Verify token if provided, but allow access without token if user has permissions
+          $has_valid_token = !empty($token) && PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_verify_appointment_token($appointment_id, $token);
+
+          if (!$has_valid_token) {
+            // Check if user has permission to view this appointment
+            $appointment = get_post($appointment_id);
+            if (!$appointment || $appointment->post_type !== 'pn_tasks_appointment') {
+              echo wp_json_encode(['success' => false, 'message' => __('Appointment not found.', 'pn-tasks-manager')]);
+              exit;
+            }
+
+            $user_id = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_id', true);
+            $current_user_id = get_current_user_id();
+
+            // Allow if: admin, or logged-in user matches appointment user_id
+            $is_admin = current_user_can('manage_options');
+            $is_owner = (!empty($user_id) && $current_user_id > 0 && intval($user_id) === $current_user_id);
+
+            if (!$is_admin && !$is_owner) {
+              echo wp_json_encode(['success' => false, 'message' => __('You do not have permission to view this appointment. Please use the link from your email.', 'pn-tasks-manager')]);
+              exit;
+            }
+          }
+
+          if (class_exists('PN_TASKS_MANAGER_Appointment_Manager')) {
+            $appointment_manager = new PN_TASKS_MANAGER_Appointment_Manager();
+            $appointment = $appointment_manager->pn_tasks_manager_get_appointment($appointment_id);
+
+            if (is_wp_error($appointment)) {
+              echo wp_json_encode([
+                'success' => false,
+                'message' => __('Appointment not found.', 'pn-tasks-manager'),
+                'debug_version' => $debug_version
+              ]);
+            } else {
+              echo wp_json_encode([
+                'success' => true,
+                'appointment' => $appointment,
+                'debug_version' => $debug_version,
+                'debug_token_valid' => $has_valid_token
+              ]);
+            }
+          } else {
+            echo wp_json_encode(['success' => false, 'message' => __('Appointment manager not available.', 'pn-tasks-manager')]);
+          }
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_create':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          $appointment_data = [
+            'date' => isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '',
+            'start_time' => isset($_POST['time']) ? sanitize_text_field(wp_unslash($_POST['time'])) : '',
+            'user_name' => isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '',
+            'user_email' => isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '',
+            'user_phone' => isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '',
+            'description' => isset($_POST['notes']) ? sanitize_textarea_field(wp_unslash($_POST['notes'])) : '',
+          ];
+
+          $appointment_id = PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_create_appointment($appointment_data);
+
+          if (is_wp_error($appointment_id)) {
+            echo wp_json_encode(['success' => false, 'message' => $appointment_id->get_error_message()]);
+          } else {
+            // Save custom fields if provided
+            if (isset($_POST['custom_fields'])) {
+              $custom_fields_json = wp_unslash($_POST['custom_fields']);
+              $custom_fields = json_decode($custom_fields_json, true);
+
+              if (is_array($custom_fields)) {
+                foreach ($custom_fields as $field_id => $field_value) {
+                  $sanitized_value = is_array($field_value) ?
+                    array_map('sanitize_text_field', $field_value) :
+                    sanitize_text_field($field_value);
+
+                  update_post_meta($appointment_id, 'pn_tasks_manager_custom_field_' . sanitize_key($field_id), $sanitized_value);
+                }
+              }
+            }
+
+            echo wp_json_encode(['success' => true, 'id' => $appointment_id]);
+          }
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_update':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          $appointment_id = isset($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0;
+
+          if (empty($appointment_id)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid appointment ID.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $appointment_data = [
+            'date' => isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '',
+            'start_time' => isset($_POST['time']) ? sanitize_text_field(wp_unslash($_POST['time'])) : '',
+            'user_name' => isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '',
+            'user_email' => isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '',
+            'user_phone' => isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '',
+            'description' => isset($_POST['notes']) ? sanitize_textarea_field(wp_unslash($_POST['notes'])) : '',
+          ];
+
+          $result = PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_update_appointment($appointment_id, $appointment_data);
+
+          if (is_wp_error($result)) {
+            echo wp_json_encode(['success' => false, 'message' => $result->get_error_message()]);
+          } else {
+            // Update custom fields if provided
+            if (isset($_POST['custom_fields'])) {
+              $custom_fields_json = wp_unslash($_POST['custom_fields']);
+              $custom_fields = json_decode($custom_fields_json, true);
+
+              if (is_array($custom_fields)) {
+                foreach ($custom_fields as $field_id => $field_value) {
+                  $sanitized_value = is_array($field_value) ?
+                    array_map('sanitize_text_field', $field_value) :
+                    sanitize_text_field($field_value);
+
+                  update_post_meta($appointment_id, 'pn_tasks_manager_custom_field_' . sanitize_key($field_id), $sanitized_value);
+                }
+              }
+            }
+
+            echo wp_json_encode(['success' => true, 'id' => $appointment_id]);
+          }
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_cancel':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          $appointment_id = isset($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0;
+          $token = isset($_POST['token']) ? sanitize_text_field(wp_unslash($_POST['token'])) : '';
+          $reason = isset($_POST['reason']) ? sanitize_textarea_field(wp_unslash($_POST['reason'])) : '';
+
+          if (empty($appointment_id)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid appointment ID.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Verify token if provided, but allow access without token if user has permissions
+          $has_valid_token = !empty($token) && PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_verify_appointment_token($appointment_id, $token);
+
+          if (!$has_valid_token) {
+            // Check if user has permission to cancel this appointment
+            $appointment = get_post($appointment_id);
+            if (!$appointment || $appointment->post_type !== 'pn_tasks_appointment') {
+              echo wp_json_encode(['success' => false, 'message' => __('Appointment not found.', 'pn-tasks-manager')]);
+              exit;
+            }
+
+            $user_id = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_id', true);
+            $current_user_id = get_current_user_id();
+
+            // Allow if: admin, or logged-in user matches appointment user_id
+            $is_admin = current_user_can('manage_options');
+            $is_owner = (!empty($user_id) && $current_user_id > 0 && intval($user_id) === $current_user_id);
+
+            if (!$is_admin && !$is_owner) {
+              echo wp_json_encode(['success' => false, 'message' => __('You do not have permission to cancel this appointment. Please use the link from your email.', 'pn-tasks-manager')]);
+              exit;
+            }
+          }
+
+          $result = PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_cancel_appointment($appointment_id, $reason);
+
+          if (is_wp_error($result)) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => $result->get_error_message(),
+              'debug_version' => $debug_version
+            ]);
+          } else {
+            echo wp_json_encode([
+              'success' => true,
+              'debug_version' => $debug_version,
+              'debug_token_valid' => $has_valid_token
+            ]);
+          }
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_fetch_holidays':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          $country = isset($_POST['country']) ? sanitize_text_field(wp_unslash($_POST['country'])) : 'US';
+          $year = isset($_POST['year']) ? absint(wp_unslash($_POST['year'])) : gmdate('Y');
+
+          $api_url = 'https://date.nager.at/api/v3/PublicHolidays/' . $year . '/' . $country;
+          $response = wp_remote_get($api_url, ['timeout' => 10]);
+
+          if (is_wp_error($response)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Failed to fetch holidays.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $holidays_data = json_decode(wp_remote_retrieve_body($response), true);
+          if (empty($holidays_data)) {
+            echo wp_json_encode(['success' => false, 'message' => __('No holidays found.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $formatted_holidays = [];
+          foreach ($holidays_data as $holiday) {
+            $formatted_holidays[$holiday['date']] = [
+              'name' => isset($holiday['localName']) && !empty($holiday['localName']) ? $holiday['localName'] : $holiday['name'],
+              'all_day' => true,
+              'custom' => false,
+            ];
+          }
+
+          $existing_holidays_json = get_option('pn_tasks_manager_booking_holidays', '{}');
+          $existing_holidays = json_decode($existing_holidays_json, true);
+          $merged_holidays = array_merge($existing_holidays, $formatted_holidays);
+          update_option('pn_tasks_manager_booking_holidays', json_encode($merged_holidays));
+
+          echo wp_json_encode(['success' => true, 'holidays' => $merged_holidays]);
+          exit;
           break;
       }
 
