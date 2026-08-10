@@ -15,9 +15,37 @@ if (!defined('ABSPATH')) {
 // Check if user is admin
 $is_admin = current_user_can('manage_options');
 $booking_instance_id = 'booking_' . get_the_ID(); // Unique ID for this booking form instance
+
+// Get shortcode ID and config (passed from shortcode function)
+if (!isset($shortcode_id)) {
+	global $post;
+	$shortcode_id = 'booking_' . ($post ? $post->ID : 'global') . '_' . md5('');
+}
+if (!isset($pn_tasks_manager_shortcode_config)) {
+	$pn_tasks_manager_shortcode_config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
+}
 ?>
 
-<div class="pn-tasks-manager-booking-container" data-booking-instance="<?php echo esc_attr($booking_instance_id); ?>">
+<div class="pn-tasks-manager-shortcode-wrapper" style="position: relative;">
+	<?php echo wp_kses_post(PN_TASKS_MANAGER_Shortcode_Config::render_edit_button($shortcode_id, 'booking')); ?>
+
+	<?php if (!empty($pn_tasks_manager_shortcode_config['image_url'])): ?>
+		<div class="pn-tasks-manager-shortcode-image pn-tasks-manager-mb-20">
+			<img src="<?php echo esc_url($pn_tasks_manager_shortcode_config['image_url']); ?>" alt="<?php echo esc_attr($pn_tasks_manager_shortcode_config['title']); ?>" style="max-width: 100%; height: auto; border-radius: 8px;">
+		</div>
+	<?php endif; ?>
+
+	<?php if (!empty($pn_tasks_manager_shortcode_config['title'])): ?>
+		<h2 class="pn-tasks-manager-shortcode-title pn-tasks-manager-mb-15"><?php echo esc_html($pn_tasks_manager_shortcode_config['title']); ?></h2>
+	<?php endif; ?>
+
+	<?php if (!empty($pn_tasks_manager_shortcode_config['description'])): ?>
+		<div class="pn-tasks-manager-shortcode-description pn-tasks-manager-mb-20">
+			<?php echo wp_kses_post($pn_tasks_manager_shortcode_config['description']); ?>
+		</div>
+	<?php endif; ?>
+
+	<div class="pn-tasks-manager-booking-container" data-booking-instance="<?php echo esc_attr($booking_instance_id); ?>">
 
 	<?php if ($is_admin): ?>
 		<!-- Admin Panel Toggle (Frontend) -->
@@ -66,31 +94,57 @@ $booking_instance_id = 'booking_' . get_the_ID(); // Unique ID for this booking 
 		<!-- Step 1: Service Info -->
 		<div id="pn-tasks-manager-booking-step-1" class="pn-tasks-manager-booking-step-content">
 			<?php
-			// Get custom welcome screen settings
-			$welcome_image = get_option('pn_tasks_manager_booking_welcome_image', '');
-			$welcome_title = get_option('pn_tasks_manager_booking_welcome_title', '');
-			$welcome_description = get_option('pn_tasks_manager_booking_welcome_description', '');
+			// Get custom welcome message from shortcode config (WYSIWYG)
+			$welcome_message = !empty($pn_tasks_manager_shortcode_config['welcome_message'])
+				? $pn_tasks_manager_shortcode_config['welcome_message']
+				: '';
 
-			// Use defaults if not set
-			if (empty($welcome_title)) {
-				$welcome_title = __('Schedule an Appointment', 'pn-tasks-manager');
-			}
-			if (empty($welcome_description)) {
-				$welcome_description = __('Choose a convenient time for your appointment. Our team is ready to assist you. The typical appointment duration is 60 minutes.', 'pn-tasks-manager');
-			}
-			?>
+			// If no custom message, use default
+			if (empty($welcome_message)) {
+				// Get custom welcome screen settings (legacy support)
+				$welcome_image = get_option('pn_tasks_manager_booking_welcome_image', '');
+				$welcome_title = get_option('pn_tasks_manager_booking_welcome_title', '');
+				$welcome_description = get_option('pn_tasks_manager_booking_welcome_description', '');
 
-			<?php if (!empty($welcome_image)): ?>
-				<div class="pn-tasks-manager-booking-welcome-image">
-					<?php echo wp_get_attachment_image($welcome_image, 'medium', false, ['style' => 'border-radius: 50%; width: 150px; height: 150px; object-fit: cover; margin: 0 auto 20px;']); ?>
+				// Use defaults if not set
+				if (empty($welcome_title)) {
+					$welcome_title = __('Schedule an Appointment', 'pn-tasks-manager');
+				}
+				if (empty($welcome_description)) {
+					$welcome_description = __('Choose a convenient time for your appointment. Our team is ready to assist you. The typical appointment duration is 60 minutes.', 'pn-tasks-manager');
+				}
+				?>
+
+				<?php if (!empty($welcome_image)): ?>
+					<div class="pn-tasks-manager-booking-welcome-image">
+						<?php echo wp_get_attachment_image($welcome_image, 'medium', false, ['style' => 'border-radius: 50%; width: 150px; height: 150px; object-fit: cover; margin: 0 auto 20px;']); ?>
+					</div>
+				<?php endif; ?>
+
+				<h2><?php echo esc_html($welcome_title); ?></h2>
+				<p class="subtitle"><?php esc_html_e('Choose a convenient time for your appointment.', 'pn-tasks-manager'); ?></p>
+
+				<div class="pn-tasks-manager-booking-welcome-content">
+					<?php echo wp_kses_post($welcome_description); ?>
 				</div>
-			<?php endif; ?>
+			<?php } else { ?>
+				<!-- Custom WYSIWYG Welcome Message -->
+				<div class="pn-tasks-manager-booking-welcome-content">
+					<?php echo wp_kses_post($welcome_message); ?>
+				</div>
+			<?php } ?>
 
-			<h2><?php echo esc_html($welcome_title); ?></h2>
-			<p class="subtitle"><?php esc_html_e('Choose a convenient time for your appointment.', 'pn-tasks-manager'); ?></p>
-
-			<div class="pn-tasks-manager-booking-welcome-content">
-				<?php echo wp_kses_post($welcome_description); ?>
+			<!-- Timezone Selector -->
+			<div class="pn-tasks-manager-booking-timezone-selector" style="margin-top: 30px;">
+				<label for="pn-tasks-manager-booking-user-timezone" class="pn-tasks-manager-booking-form-label">
+					<?php esc_html_e('Your Timezone', 'pn-tasks-manager'); ?>
+				</label>
+				<select id="pn-tasks-manager-booking-user-timezone" class="pn-tasks-manager-booking-form-input">
+					<option value=""><?php esc_html_e('Detecting timezone...', 'pn-tasks-manager'); ?></option>
+				</select>
+				<p class="pn-tasks-manager-booking-timezone-note">
+					<?php esc_html_e('All appointment times will be shown in your selected timezone.', 'pn-tasks-manager'); ?>
+				</p>
 			</div>
 
 			<div class="pn-tasks-manager-booking-actions">
@@ -98,6 +152,9 @@ $booking_instance_id = 'booking_' . get_the_ID(); // Unique ID for this booking 
 					<?php esc_html_e('Get Started', 'pn-tasks-manager'); ?>
 				</button>
 			</div>
+
+			<!-- Hidden field to store business timezone -->
+			<input type="hidden" id="pn-tasks-manager-booking-business-timezone" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['timezone'] ?? ''); ?>">
 		</div>
 
 		<!-- Step 2: Select Date -->
@@ -238,9 +295,25 @@ $booking_instance_id = 'booking_' . get_the_ID(); // Unique ID for this booking 
 				<div class="pn-tasks-manager-booking-success-icon">
 					<span class="material-icons-outlined">check_circle</span>
 				</div>
-				<h2><?php esc_html_e('Appointment Confirmed!', 'pn-tasks-manager'); ?></h2>
-				<p><?php esc_html_e('Your appointment has been successfully booked. You will receive a confirmation email shortly.', 'pn-tasks-manager'); ?></p>
+				<?php
+				// Get custom success message from shortcode config (WYSIWYG)
+				$success_message = !empty($pn_tasks_manager_shortcode_config['success_message'])
+					? $pn_tasks_manager_shortcode_config['success_message']
+					: '';
+
+				// If no custom message, use default
+				if (empty($success_message)) {
+					?>
+					<h2><?php esc_html_e('Appointment Confirmed!', 'pn-tasks-manager'); ?></h2>
+					<p><?php esc_html_e('Your appointment has been successfully booked. You will receive a confirmation email shortly.', 'pn-tasks-manager'); ?></p>
+				<?php } else { ?>
+					<!-- Custom WYSIWYG Success Message -->
+					<div class="pn-tasks-manager-booking-success-content">
+						<?php echo wp_kses_post($success_message); ?>
+					</div>
+				<?php } ?>
 			</div>
 		</div>
 	</div>
 </div>
+</div><!-- .pn-tasks-manager-shortcode-wrapper -->

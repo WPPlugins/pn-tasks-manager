@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PN Tasks Manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-05 16:54+0000\n"
+"POT-Creation-Date: 2026-07-06 06:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -69,7 +69,7 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:68
+#: includes/class-pn-tasks-manager-settings.php:105
 msgid ""
 "Add a break period between consecutive appointments to allow preparation "
 "time."
@@ -161,11 +161,15 @@ msgstr ""
 msgid "Add videos"
 msgstr ""
 
-#: templates/booking-interface.php:171
+#: templates/booking-interface.php:173
 msgid "Additional Notes"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:313
+#: includes/class-pn-tasks-manager-tutorial.php:189
+msgid "Adjust primary and alternate colors to match your brand."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:350
 msgid "Admin email for notifications"
 msgstr ""
 
@@ -201,15 +205,15 @@ msgstr ""
 msgid "Allow search engine indexing on task pages"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:421
+#: includes/class-pn-tasks-manager-settings.php:429
 msgid "Alternate background"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:431
+#: includes/class-pn-tasks-manager-settings.php:439
 msgid "Alternate border"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:411
+#: includes/class-pn-tasks-manager-settings.php:419
 msgid "Alternate color"
 msgstr ""
 
@@ -231,7 +235,7 @@ msgstr ""
 msgid "An error occurred while duplicating the Task."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:262
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:247
 #: includes/class-pn-tasks-manager-ajax.php:391
 #: includes/class-pn-tasks-manager-ajax.php:498
 msgid "An error occurred while encoding the response."
@@ -241,9 +245,9 @@ msgstr ""
 msgid "An error occurred while removing the Task."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:268
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:277
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:285
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:253
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:262
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:270
 #: includes/class-pn-tasks-manager-ajax.php:397
 #: includes/class-pn-tasks-manager-ajax.php:407
 #: includes/class-pn-tasks-manager-ajax.php:416
@@ -251,13 +255,17 @@ msgstr ""
 msgid "An error occurred while showing the Task."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:1068
+#: includes/class-pn-tasks-manager-ajax.php:1166
 msgid "API returned error code: %d"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:35
 #: includes/class-pn-tasks-manager-post-type-appointment.php:37
 msgid "Appointment"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:149
+msgid "Appointment Booking"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-blocks.php:32
@@ -268,6 +276,10 @@ msgstr ""
 msgid "Appointment booking is currently disabled."
 msgstr ""
 
+#: includes/class-pn-tasks-manager-tutorial.php:95
+msgid "Appointment booking system with calendar"
+msgstr ""
+
 #: includes/class-pn-tasks-manager-shortcodes.php:321
 #: includes/class-pn-tasks-manager-email-templates.php:286
 #: includes/class-pn-tasks-manager-email-service.php:250
@@ -275,7 +287,7 @@ msgstr ""
 msgid "Appointment Cancelled"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:41
+#: includes/class-pn-tasks-manager-settings.php:78
 msgid "Appointment Configuration"
 msgstr ""
 
@@ -287,7 +299,7 @@ msgstr ""
 msgid "Appointment Confirmed"
 msgstr ""
 
-#: templates/booking-interface.php:239
+#: templates/booking-interface.php:241
 #: includes/class-pn-tasks-manager-email-templates.php:219
 msgid "Appointment Confirmed!"
 msgstr ""
@@ -296,7 +308,7 @@ msgstr ""
 msgid "Appointment Date"
 msgstr ""
 
-#: templates/booking-interface.php:196
+#: templates/booking-interface.php:198
 #: includes/class-pn-tasks-manager-post-type-appointment.php:96
 #: includes/class-pn-tasks-manager-ajax.php:663
 msgid "Appointment Details"
@@ -306,8 +318,8 @@ msgstr ""
 msgid "Appointment manager class not found."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:585
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:645
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:570
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:630
 msgid "Appointment manager not available."
 msgstr ""
 
@@ -316,9 +328,9 @@ msgstr ""
 msgid "Appointment Modified"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:609
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:633
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:755
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:594
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:618
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:740
 #: includes/class-pn-tasks-manager-ajax.php:638
 #: includes/class-pn-tasks-manager-appointment-manager.php:99
 #: includes/class-pn-tasks-manager-appointment-manager.php:132
@@ -332,7 +344,7 @@ msgstr ""
 msgid "Appointment Reminder"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:23
+#: includes/class-pn-tasks-manager-settings.php:60
 msgid "Appointment Scheduling"
 msgstr ""
 
@@ -367,11 +379,11 @@ msgstr ""
 msgid "Are you sure you want to delete this field?"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:232
+#: includes/class-pn-tasks-manager-settings.php:269
 msgid "Argentina"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:777
+#: includes/class-pn-tasks-manager-forms.php:830
 #, php-format
 msgid "Assign %s Role"
 msgstr ""
@@ -388,13 +400,15 @@ msgstr ""
 msgid "August"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:173
+#: includes/class-pn-tasks-manager-settings.php:210
 msgid "Available Time Slots"
 msgstr ""
 
-#: templates/booking-interface.php:110 templates/booking-interface.php:129
-#: templates/booking-interface.php:181 templates/booking-interface.php:225
+#: templates/booking-interface.php:112 templates/booking-interface.php:131
+#: templates/booking-interface.php:183 templates/booking-interface.php:227
 #: includes/class-pn-tasks-manager-shortcodes.php:320
+#: includes/class-pn-tasks-manager-tutorial.php:225
+#: includes/class-pn-tasks-manager-tutorial.php:265
 msgid "Back"
 msgstr ""
 
@@ -418,11 +432,11 @@ msgstr ""
 msgid "Book New Appointment"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:502
+#: includes/class-pn-tasks-manager-settings.php:46
 msgid "Booking Page"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:81
+#: includes/class-pn-tasks-manager-settings.php:118
 msgid "Break duration (minutes)"
 msgstr ""
 
@@ -441,7 +455,7 @@ msgstr ""
 msgid "Cake"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:358
+#: includes/class-pn-tasks-manager-settings.php:38
 msgid "Calendar"
 msgstr ""
 
@@ -449,7 +463,7 @@ msgstr ""
 msgid "Calendar (PN Tasks Manager)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:97
+#: includes/class-pn-tasks-manager-settings.php:134
 msgid "Calendar display mode"
 msgstr ""
 
@@ -488,7 +502,7 @@ msgid "Category already exists"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:746
-#: includes/class-pn-tasks-manager-ajax.php:1149
+#: includes/class-pn-tasks-manager-ajax.php:1247
 msgid "Category already exists."
 msgstr ""
 
@@ -497,7 +511,7 @@ msgid "Category created successfully"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:759
-#: includes/class-pn-tasks-manager-ajax.php:1162
+#: includes/class-pn-tasks-manager-ajax.php:1260
 msgid "Category created successfully."
 msgstr ""
 
@@ -515,6 +529,12 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-post-type-task.php:276
 msgid "Check Circle"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:217
+msgid ""
+"Check our documentation or use the tooltips throughout the interface for "
+"guidance."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-shortcodes.php:252
@@ -535,15 +555,15 @@ msgid ""
 "you. The typical appointment duration is 60 minutes."
 msgstr ""
 
-#: templates/booking-interface.php:104
+#: templates/booking-interface.php:106
 msgid "Choose a date for your appointment."
 msgstr ""
 
-#: templates/booking-interface.php:121
+#: templates/booking-interface.php:123
 msgid "Choose an available time slot."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:98
+#: includes/class-pn-tasks-manager-settings.php:135
 msgid ""
 "Choose how to display the booking calendar: by specific days ahead or by "
 "complete months."
@@ -570,11 +590,15 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:233
+#: includes/class-pn-tasks-manager-settings.php:270
 msgid "Colombia"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:372
+#: includes/class-pn-tasks-manager-tutorial.php:188
+msgid "Color customization:"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:380
 msgid "Colors"
 msgstr ""
 
@@ -582,7 +606,7 @@ msgstr ""
 msgid "Comments"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:95
+#: includes/class-pn-tasks-manager-settings.php:132
 msgid "Complete months"
 msgstr ""
 
@@ -594,12 +618,26 @@ msgstr ""
 msgid "Completed tasks"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:24
+#. Description of the plugin
+msgid ""
+"Comprehensive task and appointment management plugin with smart page "
+"detection and interactive onboarding. Features include: Calendly-style "
+"appointment booking system (v1.0.14), interactive calendar views (day, week, "
+"month, year), recurring tasks, task categories, public joinable tasks, ICS "
+"export, user rankings, Gutenberg blocks, email notifications, shortcodes, "
+"multilingual support, and role-based permissions."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:61
 msgid ""
 "Configure appointment booking settings, availability hours, and holidays."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:174
+#: includes/class-pn-tasks-manager-tutorial.php:157
+msgid "Configure availability hours by day"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:211
 msgid ""
 "Configure available days and time slots for appointment scheduling. You can "
 "add multiple time slots per day (e.g., morning 9:00-13:00 and afternoon 15:"
@@ -610,27 +648,31 @@ msgstr ""
 msgid "Configure Custom Fields"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:255
+#: includes/class-pn-tasks-manager-settings.php:292
 msgid ""
 "Configure email notifications for appointments. Emails are sent via MailPN "
 "if active, otherwise via wp_mail()."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:42
+#: includes/class-pn-tasks-manager-settings.php:79
 msgid ""
 "Configure general appointment settings including duration, breaks, calendar "
 "display, and welcome screen."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:373
+#: includes/class-pn-tasks-manager-settings.php:381
 msgid "Configure the colors used in the main CSS :root."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:118
+msgid "Configure Your Pages"
 msgstr ""
 
 #: templates/booking-interface.php:55
 msgid "Confirm"
 msgstr ""
 
-#: templates/booking-interface.php:228
+#: templates/booking-interface.php:230
 #: includes/class-pn-tasks-manager-shortcodes.php:297
 msgid "Confirm Appointment"
 msgstr ""
@@ -657,7 +699,7 @@ msgstr ""
 msgid "Contact"
 msgstr ""
 
-#: templates/booking-interface.php:113 templates/booking-interface.php:132
+#: templates/booking-interface.php:115 templates/booking-interface.php:134
 msgid "Continue"
 msgstr ""
 
@@ -669,7 +711,7 @@ msgstr ""
 msgid "Copied"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:226
+#: includes/class-pn-tasks-manager-settings.php:263
 msgid "Country for holiday import"
 msgstr ""
 
@@ -677,11 +719,20 @@ msgstr ""
 msgid "Create account"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:344
+#: includes/class-pn-tasks-manager-settings.php:24
 msgid "Create and manage the pages that display the plugin blocks."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:736
+#: includes/class-pn-tasks-manager-forms.php:782
+msgid "Create new page"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:124
+msgid ""
+"Create or link pages for your task list, calendar, and booking interface."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:789
 msgid "Create page"
 msgstr ""
 
@@ -693,11 +744,21 @@ msgstr ""
 msgid "CRM with AI-powered WhatsApp and Instagram chat."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:1037
+#: includes/class-pn-tasks-manager-ajax.php:1135
 msgid "Custom fields saved successfully."
 msgstr ""
 
-#: templates/booking-interface.php:40 templates/booking-interface.php:198
+#: includes/class-pn-tasks-manager-tutorial.php:97
+msgid "Customizable colors and pages"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:184
+msgid ""
+"Customize the plugin appearance with colors and configure user roles for "
+"task management."
+msgstr ""
+
+#: templates/booking-interface.php:40 templates/booking-interface.php:200
 #: includes/class-pn-tasks-manager-post-type-appointment.php:300
 #: includes/class-pn-tasks-manager-shortcodes.php:249
 #: includes/class-pn-tasks-manager-shortcodes.php:301
@@ -735,7 +796,7 @@ msgstr ""
 msgid "Days"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:94
+#: includes/class-pn-tasks-manager-settings.php:131
 msgid "Days ahead"
 msgstr ""
 
@@ -747,15 +808,15 @@ msgstr ""
 msgid "Default (event)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:55
+#: includes/class-pn-tasks-manager-settings.php:92
 msgid "Default appointment duration (minutes)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:57
+#: includes/class-pn-tasks-manager-settings.php:94
 msgid "Default duration for appointments in minutes (e.g., 30, 60, 90)."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:207
+#: includes/class-pn-tasks-manager-settings.php:244
 msgid ""
 "Define holidays when no appointments are available. You can add holidays "
 "manually or import them automatically from the API."
@@ -765,7 +826,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:159
+#: includes/class-pn-tasks-manager-settings.php:196
 msgid "Description text shown on the initial booking screen."
 msgstr ""
 
@@ -803,7 +864,7 @@ msgid "Duration:"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-shortcodes.php:253
-#: includes/class-pn-tasks-manager-forms.php:728
+#: includes/class-pn-tasks-manager-forms.php:752
 msgid "Edit"
 msgstr ""
 
@@ -879,14 +940,14 @@ msgstr ""
 msgid "Elaboration steps"
 msgstr ""
 
-#: templates/booking-interface.php:156 templates/booking-interface.php:210
+#: templates/booking-interface.php:158 templates/booking-interface.php:212
 #: includes/class-pn-tasks-manager-shortcodes.php:246
 #: includes/class-pn-tasks-manager-shortcodes.php:326
 #: includes/class-pn-tasks-manager-post-type-task.php:281
 msgid "Email"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:316
+#: includes/class-pn-tasks-manager-settings.php:353
 msgid ""
 "Email address to receive appointment notifications. Defaults to WordPress "
 "admin email."
@@ -900,8 +961,12 @@ msgstr ""
 msgid "Email marketing and newsletter campaigns."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:254
+#: includes/class-pn-tasks-manager-settings.php:291
 msgid "Email Notifications"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:96
+msgid "Email notifications and reminders"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-email-templates.php:172
@@ -916,15 +981,15 @@ msgstr ""
 msgid "Email:"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:32
+#: includes/class-pn-tasks-manager-settings.php:69
 msgid "Enable appointment booking"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:67
+#: includes/class-pn-tasks-manager-settings.php:104
 msgid "Enable breaks between appointments"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:266
+#: includes/class-pn-tasks-manager-settings.php:303
 msgid "Enable email notifications"
 msgstr ""
 
@@ -1046,11 +1111,15 @@ msgstr ""
 msgid "Event"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-forms.php:760
+msgid "Existing pages found with the required content"
+msgstr ""
+
 #: includes/class-pn-tasks-manager-settings.php:672
 msgid "Export settings"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:1059
+#: includes/class-pn-tasks-manager-ajax.php:1157
 msgid "Failed to connect to holidays API: "
 msgstr ""
 
@@ -1058,7 +1127,7 @@ msgstr ""
 msgid "Failed to delete appointment."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:801
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:786
 msgid "Failed to fetch holidays."
 msgstr ""
 
@@ -1106,6 +1175,10 @@ msgstr ""
 msgid "Filter..."
 msgstr ""
 
+#: includes/class-pn-tasks-manager-tutorial.php:228
+msgid "Finish Tutorial"
+msgstr ""
+
 #: includes/class-pn-tasks-manager-post-type-task.php:265
 msgid "Fitness"
 msgstr ""
@@ -1114,7 +1187,12 @@ msgstr ""
 msgid "Flight"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:237
+#: includes/class-pn-tasks-manager-ajax.php:822
+#, php-format
+msgid "Found and linked existing page: %s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:274
 msgid "France"
 msgstr ""
 
@@ -1138,15 +1216,16 @@ msgstr ""
 msgid "From: %s"
 msgstr ""
 
-#: templates/booking-interface.php:148
+#: templates/booking-interface.php:150
 msgid "Full Name"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:238
+#: includes/class-pn-tasks-manager-settings.php:275
 msgid "Germany"
 msgstr ""
 
-#: templates/booking-interface.php:96
+#: templates/booking-interface.php:98
+#: includes/class-pn-tasks-manager-tutorial.php:103
 msgid "Get Started"
 msgstr ""
 
@@ -1167,7 +1246,7 @@ msgstr ""
 msgid "Hide tasks from others"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:216
+#: includes/class-pn-tasks-manager-settings.php:253
 msgid "Holiday dates"
 msgstr ""
 
@@ -1175,7 +1254,7 @@ msgstr ""
 msgid "Holiday name"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:206
+#: includes/class-pn-tasks-manager-settings.php:243
 msgid "Holidays"
 msgstr ""
 
@@ -1208,7 +1287,7 @@ msgstr ""
 msgid "https://padresenlanube.com/plugins/pn-tasks-manager/"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:113
+#: includes/class-pn-tasks-manager-settings.php:150
 msgid ""
 "If \"Days ahead\": enter days (1-365). If \"Complete months\": enter months "
 "(1-12). The calendar will show complete months starting from the current "
@@ -1238,10 +1317,14 @@ msgid ""
 "If you need to cancel or reschedule, please contact us as soon as possible."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:137
+#: includes/class-pn-tasks-manager-settings.php:174
 msgid ""
 "Image displayed on the initial booking screen (displayed with circular "
 "border)."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:158
+msgid "Import holidays automatically from API"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-forms.php:330
@@ -1290,14 +1373,14 @@ msgstr ""
 msgid "Invalid action."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:598
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:696
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:744
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:583
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:681
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:729
 msgid "Invalid appointment ID."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:995
-#: includes/class-pn-tasks-manager-ajax.php:1023
+#: includes/class-pn-tasks-manager-ajax.php:1093
+#: includes/class-pn-tasks-manager-ajax.php:1121
 msgid "Invalid booking instance."
 msgstr ""
 
@@ -1305,12 +1388,12 @@ msgstr ""
 msgid "Invalid date format."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:542
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:527
 #: includes/class-pn-tasks-manager-appointment-availability.php:257
 msgid "Invalid email address."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:1030
+#: includes/class-pn-tasks-manager-ajax.php:1128
 msgid "Invalid fields data."
 msgstr ""
 
@@ -1318,8 +1401,13 @@ msgstr ""
 msgid "Invalid JSON file."
 msgstr ""
 
+#: includes/class-pn-tasks-manager-ajax.php:913
+msgid "Invalid page ID."
+msgstr ""
+
 #: includes/class-pn-tasks-manager-ajax.php:787
-#: includes/class-pn-tasks-manager-ajax.php:836
+#: includes/class-pn-tasks-manager-ajax.php:876
+#: includes/class-pn-tasks-manager-ajax.php:905
 msgid "Invalid page option."
 msgstr ""
 
@@ -1357,7 +1445,7 @@ msgstr ""
 msgid "Invalid user."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:239
+#: includes/class-pn-tasks-manager-settings.php:276
 msgid "Italy"
 msgstr ""
 
@@ -1389,8 +1477,18 @@ msgstr ""
 msgid "June"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-tutorial.php:92
+msgid ""
+"Let us guide you through the main features of this powerful task and "
+"appointment management plugin."
+msgstr ""
+
 #: includes/class-pn-tasks-manager-post-type-task.php:295
 msgid "Library"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:772
+msgid "Link"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-shortcodes.php:290
@@ -1410,7 +1508,7 @@ msgstr ""
 msgid "Lowercase & Uppercase"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:149
+#: includes/class-pn-tasks-manager-settings.php:186
 msgid "Main title shown on the initial booking screen."
 msgstr ""
 
@@ -1418,7 +1516,7 @@ msgstr ""
 msgid "Manage Custom Fields"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:466
+#: includes/class-pn-tasks-manager-settings.php:474
 msgid "Manage user role assignments for this plugin."
 msgstr ""
 
@@ -1426,49 +1524,35 @@ msgstr ""
 msgid "Manage Your Appointment"
 msgstr ""
 
-#. Description of the plugin
-msgid ""
-"Manage your tasks and time tracking with this plugin. Create tasks, assign "
-"them to users, and track the time spent on each task. NEW in 1.0.14: "
-"Complete Calendly-style appointment booking system with availability "
-"management, automatic email notifications, holiday integration, and WP Cron "
-"reminders. Features include: interactive calendar views (day, week, month, "
-"year), recurring tasks with customizable periodicity, task categories for "
-"organization, public tasks that users can join, ICS calendar export, user "
-"ranking by completed hours, Gutenberg blocks integration, email "
-"notifications for task assignments, shortcodes for displaying calendars and "
-"task lists, multilingual support, and flexible role-based permissions."
-msgstr ""
-
-#: includes/class-pn-tasks-manager-settings.php:393
+#: includes/class-pn-tasks-manager-settings.php:401
 msgid "Maps to --pn-tasks-manager-bg-color-main"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:423
+#: includes/class-pn-tasks-manager-settings.php:431
 msgid "Maps to --pn-tasks-manager-bg-color-main-alt"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:403
+#: includes/class-pn-tasks-manager-settings.php:411
 msgid "Maps to --pn-tasks-manager-border-color-main"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:433
+#: includes/class-pn-tasks-manager-settings.php:441
 msgid "Maps to --pn-tasks-manager-border-color-main-alt"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:383
+#: includes/class-pn-tasks-manager-settings.php:391
 msgid "Maps to --pn-tasks-manager-color-main"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:413
+#: includes/class-pn-tasks-manager-settings.php:421
 msgid "Maps to --pn-tasks-manager-color-main-alt"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:443
+#: includes/class-pn-tasks-manager-settings.php:451
 msgid "Maps to --pn-tasks-manager-color-main-blue"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:453
+#: includes/class-pn-tasks-manager-settings.php:461
 msgid "Maps to --pn-tasks-manager-color-main-grey"
 msgstr ""
 
@@ -1488,11 +1572,11 @@ msgstr ""
 msgid "Mark as not done"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:267
+#: includes/class-pn-tasks-manager-settings.php:304
 msgid "Master switch for all appointment email notifications."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:33
+#: includes/class-pn-tasks-manager-settings.php:70
 msgid "Master switch to enable or disable the appointment booking system."
 msgstr ""
 
@@ -1500,7 +1584,7 @@ msgstr ""
 msgid "May"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:231
+#: includes/class-pn-tasks-manager-settings.php:268
 msgid "Mexico"
 msgstr ""
 
@@ -1579,7 +1663,7 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
-#: templates/booking-interface.php:206
+#: templates/booking-interface.php:208
 #: includes/class-pn-tasks-manager-shortcodes.php:325
 msgid "Name"
 msgstr ""
@@ -1595,6 +1679,10 @@ msgstr ""
 #: templates/emails/cancellation.php:24
 #: templates/emails/appointment-modified.php:55
 msgid "Name:"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:216
+msgid "Need help?"
 msgstr ""
 
 #: templates/emails/appointment-modified.php:73
@@ -1635,6 +1723,7 @@ msgstr ""
 msgid "New Task category"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-tutorial.php:268
 #: templates/public/single-pn-tasks-manager_task.php:197
 msgid "Next"
 msgstr ""
@@ -1643,7 +1732,7 @@ msgstr ""
 msgid "Next Week"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:958
+#: includes/class-pn-tasks-manager-forms.php:1011
 msgid "No"
 msgstr ""
 
@@ -1679,7 +1768,7 @@ msgstr ""
 msgid "No file found"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:950
+#: includes/class-pn-tasks-manager-forms.php:1003
 msgid "No file uploaded"
 msgstr ""
 
@@ -1689,15 +1778,15 @@ msgid ""
 "import button below."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:1075
+#: includes/class-pn-tasks-manager-ajax.php:1173
 msgid "No holidays found for this country."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:807
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:792
 msgid "No holidays found."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:1132
+#: includes/class-pn-tasks-manager-forms.php:1185
 msgid "No images uploaded"
 msgstr ""
 
@@ -1723,7 +1812,7 @@ msgstr ""
 msgid "No transcription received from server"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:765
+#: includes/class-pn-tasks-manager-forms.php:818
 #, php-format
 msgid "No users currently have the %s role."
 msgstr ""
@@ -1736,7 +1825,7 @@ msgstr ""
 msgid "Not Task found in Trash"
 msgstr ""
 
-#: templates/booking-interface.php:218
+#: templates/booking-interface.php:220
 #: includes/class-pn-tasks-manager-shortcodes.php:303
 msgid "Notes"
 msgstr ""
@@ -1754,11 +1843,11 @@ msgstr ""
 msgid "Notifications"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:279
+#: includes/class-pn-tasks-manager-settings.php:316
 msgid "Notify admin when a new appointment is booked."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:303
+#: includes/class-pn-tasks-manager-settings.php:340
 msgid "Notify user and admin when appointment is cancelled."
 msgstr ""
 
@@ -1787,11 +1876,11 @@ msgstr ""
 msgid "Number must be at most %s."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:111
+#: includes/class-pn-tasks-manager-settings.php:148
 msgid "Number of days/months to show"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:83
+#: includes/class-pn-tasks-manager-settings.php:120
 msgid "Number of minutes to leave between appointments (e.g., 10, 15, 30)."
 msgstr ""
 
@@ -1815,6 +1904,10 @@ msgstr ""
 msgid "Options (for select fields)"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-forms.php:779
+msgid "Or create a new page"
+msgstr ""
+
 #: includes/class-pn-tasks-manager-forms.php:461
 #: includes/class-pn-tasks-manager-forms.php:477
 msgid "Order element"
@@ -1828,19 +1921,28 @@ msgstr ""
 msgid "Padres en la Nube"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:813
+#: includes/class-pn-tasks-manager-ajax.php:853
 msgid "Page created successfully."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:735
+#: includes/class-pn-tasks-manager-ajax.php:931
+msgid "Page linked successfully."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:922
+msgid "Page not found or invalid."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:781
+#: includes/class-pn-tasks-manager-forms.php:788
 msgid "Page title"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:845
+#: includes/class-pn-tasks-manager-ajax.php:885
 msgid "Page unlinked successfully."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:343
+#: includes/class-pn-tasks-manager-settings.php:23
 msgid "Pages"
 msgstr ""
 
@@ -1868,9 +1970,9 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:988
-#: includes/class-pn-tasks-manager-ajax.php:1015
-#: includes/class-pn-tasks-manager-ajax.php:1046
+#: includes/class-pn-tasks-manager-ajax.php:1086
+#: includes/class-pn-tasks-manager-ajax.php:1113
+#: includes/class-pn-tasks-manager-ajax.php:1144
 msgid "Permission denied."
 msgstr ""
 
@@ -1878,7 +1980,7 @@ msgstr ""
 msgid "Permission error: Security verification failed"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:234
+#: includes/class-pn-tasks-manager-settings.php:271
 msgid "Peru"
 msgstr ""
 
@@ -1886,7 +1988,7 @@ msgstr ""
 msgid "Pets"
 msgstr ""
 
-#: templates/booking-interface.php:164 templates/booking-interface.php:214
+#: templates/booking-interface.php:166 templates/booking-interface.php:216
 #: includes/class-pn-tasks-manager-shortcodes.php:247
 #: includes/class-pn-tasks-manager-shortcodes.php:327
 #: includes/class-pn-tasks-manager-post-type-task.php:282
@@ -1940,11 +2042,11 @@ msgstr ""
 msgid "Please enter a valid URL."
 msgstr ""
 
-#: templates/booking-interface.php:140
+#: templates/booking-interface.php:142
 msgid "Please provide your contact details."
 msgstr ""
 
-#: templates/booking-interface.php:193
+#: templates/booking-interface.php:195
 msgid "Please review the details before confirming."
 msgstr ""
 
@@ -1970,12 +2072,12 @@ msgid "Plugin main Banner"
 msgstr ""
 
 #. Name of the plugin
-#: includes/class-pn-tasks-manager-forms.php:751
+#: includes/class-pn-tasks-manager-forms.php:804
 #: includes/class-pn-tasks-manager-activator.php:41
 #: includes/class-pn-tasks-manager-ajax.php:163
 #: includes/class-pn-tasks-manager-blocks.php:21
-#: includes/class-pn-tasks-manager-settings.php:472
-#: includes/class-pn-tasks-manager-settings.php:474
+#: includes/class-pn-tasks-manager-settings.php:480
+#: includes/class-pn-tasks-manager-settings.php:482
 #: includes/class-pn-tasks-manager-settings.php:551
 #: includes/class-pn-tasks-manager-settings.php:552
 msgid "PN Tasks Manager"
@@ -2011,23 +2113,23 @@ msgstr ""
 msgid "Previous comments"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:391
+#: includes/class-pn-tasks-manager-settings.php:399
 msgid "Primary background"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:441
+#: includes/class-pn-tasks-manager-settings.php:449
 msgid "Primary blue"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:401
+#: includes/class-pn-tasks-manager-settings.php:409
 msgid "Primary border"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:381
+#: includes/class-pn-tasks-manager-settings.php:389
 msgid "Primary color"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:451
+#: includes/class-pn-tasks-manager-settings.php:459
 msgid "Primary gray"
 msgstr ""
 
@@ -2068,7 +2170,7 @@ msgstr ""
 msgid "Recording..."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:126
+#: includes/class-pn-tasks-manager-settings.php:163
 msgid "Reminder hours before appointment"
 msgstr ""
 
@@ -2086,7 +2188,7 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:778
+#: includes/class-pn-tasks-manager-forms.php:831
 #, php-format
 msgid "Remove %s Role"
 msgstr ""
@@ -2126,8 +2228,8 @@ msgstr ""
 msgid "Required Field"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:821
-#: includes/class-pn-tasks-manager-forms.php:888
+#: includes/class-pn-tasks-manager-forms.php:874
+#: includes/class-pn-tasks-manager-forms.php:941
 msgid "Required field"
 msgstr ""
 
@@ -2139,11 +2241,11 @@ msgstr ""
 msgid "Restaurant Menu"
 msgstr ""
 
-#: templates/booking-interface.php:184
+#: templates/booking-interface.php:186
 msgid "Review Booking"
 msgstr ""
 
-#: templates/booking-interface.php:192
+#: templates/booking-interface.php:194
 msgid "Review Your Appointment"
 msgstr ""
 
@@ -2191,7 +2293,7 @@ msgid "Schedule"
 msgstr ""
 
 #: templates/booking-interface.php:76
-#: includes/class-pn-tasks-manager-settings.php:148
+#: includes/class-pn-tasks-manager-settings.php:185
 msgid "Schedule an Appointment"
 msgstr ""
 
@@ -2225,18 +2327,18 @@ msgid "Security check failed for role assignment."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:731
-#: includes/class-pn-tasks-manager-ajax.php:1134
+#: includes/class-pn-tasks-manager-ajax.php:1232
 msgid "Security check failed."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:75
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:86
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:60
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:71
 #: includes/class-pn-tasks-manager-post-type-task.php:540
 #: includes/class-pn-tasks-manager-ajax.php:64
 msgid "Security check failed: Invalid nonce."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:62
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:51
 #: includes/class-pn-tasks-manager-post-type-task.php:531
 #: includes/class-pn-tasks-manager-ajax.php:52
 msgid "Security check failed: Nonce is required."
@@ -2252,7 +2354,7 @@ msgid ""
 "tasks in the calendar."
 msgstr ""
 
-#: templates/booking-interface.php:103
+#: templates/booking-interface.php:105
 msgid "Select a Date"
 msgstr ""
 
@@ -2262,7 +2364,7 @@ msgid ""
 "use default."
 msgstr ""
 
-#: templates/booking-interface.php:120
+#: templates/booking-interface.php:122
 msgid "Select a Time"
 msgstr ""
 
@@ -2278,7 +2380,7 @@ msgstr ""
 msgid "Select audios"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:228
+#: includes/class-pn-tasks-manager-settings.php:265
 msgid "Select country to import public holidays from Nager.Date API."
 msgstr ""
 
@@ -2322,7 +2424,7 @@ msgstr ""
 msgid "Select time"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:768
+#: includes/class-pn-tasks-manager-forms.php:821
 msgid "Select Users"
 msgstr ""
 
@@ -2338,24 +2440,28 @@ msgstr ""
 msgid "Select videos"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:302
+#: includes/class-pn-tasks-manager-tutorial.php:159
+msgid "Send automatic email notifications"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:339
 msgid "Send email on cancellation"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:278
+#: includes/class-pn-tasks-manager-settings.php:315
 msgid "Send email on new appointment request"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:290
+#: includes/class-pn-tasks-manager-settings.php:327
 msgid "Send reminder email 24h before"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:128
+#: includes/class-pn-tasks-manager-settings.php:165
 msgid ""
 "Send reminder email this many hours before the appointment (default: 24)."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:291
+#: includes/class-pn-tasks-manager-settings.php:328
 msgid "Send reminder to user 24 hours before the appointment."
 msgstr ""
 
@@ -2367,9 +2473,15 @@ msgstr ""
 msgid "Server error: Internal server problem"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-tutorial.php:155
+msgid ""
+"Set up your appointment booking system with customizable time slots, "
+"duration, breaks, and holidays."
+msgstr ""
+
 #: includes/class-pn-tasks-manager-settings.php:563
 #: includes/class-pn-tasks-manager-settings.php:564
-#: includes/class-pn-tasks-manager-settings.php:846
+#: includes/class-pn-tasks-manager-settings.php:850
 msgid "Settings"
 msgstr ""
 
@@ -2390,6 +2502,13 @@ msgstr ""
 msgid "Show task in public calendar"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-tutorial.php:87
+#: includes/class-pn-tasks-manager-tutorial.php:119
+#: includes/class-pn-tasks-manager-tutorial.php:150
+#: includes/class-pn-tasks-manager-tutorial.php:179
+msgid "Skip tutorial"
+msgstr ""
+
 #: includes/class-pn-tasks-manager-post-type-task.php:981
 msgid "Sort alphabetically"
 msgstr ""
@@ -2398,7 +2517,7 @@ msgstr ""
 msgid "Spa"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:230
+#: includes/class-pn-tasks-manager-settings.php:267
 msgid "Spain"
 msgstr ""
 
@@ -2439,6 +2558,10 @@ msgstr ""
 msgid "Status:"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-tutorial.php:248
+msgid "Step %d of %d"
+msgstr ""
+
 #: includes/class-pn-tasks-manager-forms.php:537
 msgid "Stop audio"
 msgstr ""
@@ -2447,7 +2570,7 @@ msgstr ""
 msgid "Stop recording"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:1101
+#: includes/class-pn-tasks-manager-ajax.php:1199
 msgid "Successfully imported %d holidays."
 msgstr ""
 
@@ -2469,11 +2592,12 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:336
+#: includes/class-pn-tasks-manager-settings.php:373
 msgid "System"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:486
+#: includes/class-pn-tasks-manager-tutorial.php:178
+#: includes/class-pn-tasks-manager-settings.php:494
 msgid "System Configuration"
 msgstr ""
 
@@ -2526,19 +2650,23 @@ msgstr ""
 msgid "Task icon"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:293
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:278
 #: includes/class-pn-tasks-manager-ajax.php:424
 #: includes/class-pn-tasks-manager-ajax.php:529
 msgid "Task ID is required."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-calendar.php:595
-#: includes/class-pn-tasks-manager-settings.php:350
+#: includes/class-pn-tasks-manager-settings.php:30
 msgid "Task List"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-blocks.php:31
 msgid "Task List (PN Tasks Manager)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:94
+msgid "Task management and collaboration"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-post-type-task.php:316
@@ -2551,8 +2679,8 @@ msgstr ""
 msgid "Task not found"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:494
-#: includes/class-pn-tasks-manager-settings.php:495
+#: includes/class-pn-tasks-manager-settings.php:502
+#: includes/class-pn-tasks-manager-settings.php:503
 msgid "Task slug"
 msgstr ""
 
@@ -2587,7 +2715,7 @@ msgid "Tasks"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:738
-#: includes/class-pn-tasks-manager-ajax.php:1141
+#: includes/class-pn-tasks-manager-ajax.php:1239
 msgid "Taxonomy and term name are required."
 msgstr ""
 
@@ -2634,7 +2762,7 @@ msgstr ""
 msgid "The following appointment has been cancelled:"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:1306
+#: includes/class-pn-tasks-manager-forms.php:1359
 msgid ""
 "The following plugin pages have not been detected. You can create them below "
 "or assign them manually in the Pages section."
@@ -2642,6 +2770,12 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-shortcodes.php:229
 msgid "The label displayed to users above the field."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:129
+msgid ""
+"The plugin will automatically detect existing pages with the required "
+"shortcodes."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-appointment-availability.php:282
@@ -2677,7 +2811,7 @@ msgstr ""
 msgid "This Month"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:496
+#: includes/class-pn-tasks-manager-settings.php:504
 msgid ""
 "This option sets the slug of the main Task archive page, and the Task pages. "
 "By default they will be:"
@@ -2705,7 +2839,7 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
-#: templates/booking-interface.php:45 templates/booking-interface.php:202
+#: templates/booking-interface.php:45 templates/booking-interface.php:204
 #: includes/class-pn-tasks-manager-post-type-appointment.php:301
 #: includes/class-pn-tasks-manager-shortcodes.php:302
 msgid "Time"
@@ -2730,6 +2864,10 @@ msgstr ""
 #: templates/emails/cancellation.php:27
 #: templates/emails/appointment-modified.php:63
 msgid "Time:"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:128
+msgid "Tip:"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:299
@@ -2795,11 +2933,11 @@ msgid ""
 "Unique identifier for this field (lowercase, numbers, and underscores only)."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:236
+#: includes/class-pn-tasks-manager-settings.php:273
 msgid "United Kingdom"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:235
+#: includes/class-pn-tasks-manager-settings.php:272
 msgid "United States"
 msgstr ""
 
@@ -2811,7 +2949,7 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:729
+#: includes/class-pn-tasks-manager-forms.php:753
 msgid "Unlink"
 msgstr ""
 
@@ -2863,7 +3001,7 @@ msgstr ""
 msgid "User Phone:"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:465
+#: includes/class-pn-tasks-manager-settings.php:473
 msgid "User Roles"
 msgstr ""
 
@@ -2879,7 +3017,7 @@ msgstr ""
 msgid "Users ranking by completed hours"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:757
+#: includes/class-pn-tasks-manager-forms.php:810
 #, php-format
 msgid "Users with %s Role"
 msgstr ""
@@ -2888,7 +3026,7 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:727
+#: includes/class-pn-tasks-manager-forms.php:751
 msgid "View"
 msgstr ""
 
@@ -2951,7 +3089,7 @@ msgstr ""
 msgid "Week"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:183
+#: includes/class-pn-tasks-manager-settings.php:220
 msgid "Weekly schedule"
 msgstr ""
 
@@ -2959,16 +3097,20 @@ msgstr ""
 msgid "Weeks"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:158
+#: includes/class-pn-tasks-manager-settings.php:195
 msgid "Welcome screen description"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:136
+#: includes/class-pn-tasks-manager-settings.php:173
 msgid "Welcome screen image"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:147
+#: includes/class-pn-tasks-manager-settings.php:184
 msgid "Welcome screen title"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:86
+msgid "Welcome to PN Tasks Manager"
 msgstr ""
 
 #: templates/pn-tasks-manager-popups.php:40
@@ -2985,7 +3127,7 @@ msgstr ""
 msgid "Year"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:958
+#: includes/class-pn-tasks-manager-forms.php:1011
 msgid "Yes"
 msgstr ""
 
@@ -2999,9 +3141,9 @@ msgstr ""
 msgid "You are an owner"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:339
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:388
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:393
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:324
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:373
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:378
 msgid "You are not authorized to perform this action."
 msgstr ""
 
@@ -3013,7 +3155,7 @@ msgstr ""
 msgid "You can now modify your appointment details."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:767
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:752
 msgid ""
 "You do not have permission to cancel this appointment. Please use the link "
 "from your email."
@@ -3023,7 +3165,8 @@ msgstr ""
 msgid "You do not have permission to create pages."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax.php:825
+#: includes/class-pn-tasks-manager-ajax.php:865
+#: includes/class-pn-tasks-manager-ajax.php:893
 msgid "You do not have permission to manage pages."
 msgstr ""
 
@@ -3031,7 +3174,7 @@ msgstr ""
 msgid "You do not have permission to manage plugin pages."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-forms.php:746
+#: includes/class-pn-tasks-manager-forms.php:799
 #: includes/class-pn-tasks-manager-ajax.php:136
 msgid "You do not have permission to manage user roles."
 msgstr ""
@@ -3040,7 +3183,7 @@ msgstr ""
 msgid "You do not have permission to view this appointment."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:621
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:606
 msgid ""
 "You do not have permission to view this appointment. Please use the link "
 "from your email."
@@ -3056,7 +3199,7 @@ msgid "You have received a new appointment request with the following details:"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:726
-#: includes/class-pn-tasks-manager-ajax.php:1129
+#: includes/class-pn-tasks-manager-ajax.php:1227
 msgid "You must be logged in to create a category."
 msgstr ""
 
@@ -3073,15 +3216,25 @@ msgstr ""
 msgid "You must be logged in to update a task."
 msgstr ""
 
+#: includes/class-pn-tasks-manager-tutorial.php:212
+msgid ""
+"You now know the basics of PN Tasks Manager. Start by creating your first "
+"page or configuring your appointment settings."
+msgstr ""
+
 #: includes/class-pn-tasks-manager-email-templates.php:238
 msgid "You will receive a reminder 24 hours before your appointment."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:209
+msgid "You're All Set!"
 msgstr ""
 
 #: templates/emails/appointment-confirmation.php:35
 msgid "Your appointment has been confirmed with the following details:"
 msgstr ""
 
-#: templates/booking-interface.php:240
+#: templates/booking-interface.php:242
 msgid ""
 "Your appointment has been successfully booked. You will receive a "
 "confirmation email shortly."
@@ -3101,7 +3254,7 @@ msgstr ""
 msgid "Your Email"
 msgstr ""
 
-#: templates/booking-interface.php:139
+#: templates/booking-interface.php:141
 msgid "Your Information"
 msgstr ""
 
