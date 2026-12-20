@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Provide a admin area view for the plugin
  *
@@ -10,6 +11,10 @@
  * @package    PN_TASKS_MANAGER
  * @subpackage pn-tasks-manager/admin/templates
  */
+
+if (!defined('ABSPATH')) {
+	exit; // Exit if accessed directly.
+}
 ?>
 
 <!-- This file should primarily consist of HTML with a little bit of PHP. -->

@@ -1,5 +1,54 @@
 (function () {
   'use strict';
+
+  // Hide banner image — registered independently so it works even if footer buttons are absent
+  var bannerHideBtn = document.getElementById('pn-tasks-manager-banner-hide-btn');
+  if (bannerHideBtn) {
+    bannerHideBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof pnTasksManagerSettingsFooter === 'undefined') return;
+      if (!confirm(pnTasksManagerSettingsFooter.i18n.confirmHideBanner)) return;
+
+      var wrapper = bannerHideBtn.closest('.pn-tasks-manager-banner-wrapper');
+      if (!wrapper) return;
+
+      var overlay = document.createElement('div');
+      overlay.className = 'pn-tasks-manager-banner-loader-overlay';
+      overlay.innerHTML = '<div class="pn-tasks-manager-waiting pn-tasks-manager-display-block"><div class="pn-tasks-manager-loader-circle-waiting"><div></div><div></div><div></div><div></div></div></div>';
+      wrapper.appendChild(overlay);
+      bannerHideBtn.style.display = 'none';
+
+      var fd = new FormData();
+      fd.append('action', 'pn_tasks_manager_ajax');
+      fd.append('pn_tasks_manager_ajax_type', 'pn_tasks_manager_hide_banner');
+      fd.append('pn_tasks_manager_ajax_nonce', pnTasksManagerSettingsFooter.nonce);
+
+      fetch(pnTasksManagerSettingsFooter.ajaxUrl, { method: 'POST', body: fd })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.error_key) {
+            wrapper.style.transition = 'opacity 0.3s';
+            wrapper.style.opacity = '0';
+            setTimeout(function () { wrapper.remove(); }, 300);
+
+            var bannerCheckbox = document.getElementById('pn_tasks_manager_show_banner');
+            if (bannerCheckbox) {
+              bannerCheckbox.checked = false;
+              bannerCheckbox.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          } else {
+            overlay.remove();
+            bannerHideBtn.style.display = '';
+          }
+        })
+        .catch(function () {
+          overlay.remove();
+          bannerHideBtn.style.display = '';
+        });
+    });
+  }
+
   var saveBtn = document.getElementById('pn-tasks-manager-settings-save');
   var exportBtn = document.getElementById('pn-tasks-manager-settings-export');
   var importBtn = document.getElementById('pn-tasks-manager-settings-import');
@@ -16,9 +65,32 @@
     });
   }
 
+  /* Inject save-spinner keyframes */
+  var spinStyle = document.createElement('style');
+  spinStyle.textContent = '@keyframes pn-tm-save-spin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(spinStyle);
+
+  /* Save — dispatch submit on the form */
   saveBtn.addEventListener('click', function () {
     var form = document.getElementById('pn-tasks-manager-form-setting');
-    if (form) form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    if (!form) return;
+
+    /* Show loader next to button */
+    saveBtn.disabled = true;
+    var prev = saveBtn.parentNode.querySelector('.pn-tm-save-loader');
+    if (prev) prev.remove();
+    var loader = document.createElement('span');
+    loader.className = 'pn-tm-save-loader';
+    loader.style.cssText = 'display:inline-block;width:18px;height:18px;margin-left:8px;vertical-align:middle;border:2px solid rgba(0,0,0,.15);border-top-color:currentColor;border-radius:50%;animation:pn-tm-save-spin .6s linear infinite;';
+    saveBtn.parentNode.insertBefore(loader, saveBtn.nextSibling);
+
+    /* Hide loader when AJAX completes */
+    jQuery(document).one('ajaxComplete', function () {
+      saveBtn.disabled = false;
+      if (loader.parentNode) loader.remove();
+    });
+
+    jQuery(form).trigger('submit');
   });
 
   exportBtn.addEventListener('click', function () {

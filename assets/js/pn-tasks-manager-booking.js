@@ -20,6 +20,9 @@
 		dateAvailability: {},
 		editMode: false,
 		editingAppointmentId: null,
+		editingAppointmentToken: null,
+		waitlistTime: null,
+		waitlistToken: null,
 		userTimezone: null,
 		businessTimezone: null,
 		timezoneOffset: 0
@@ -65,6 +68,24 @@
 			return;
 		}
 
+		// Waitlist offer link: the slot is held for this visitor
+		// until the offer expires; jump straight to their details.
+		const waitlistToken = urlParams.get('waitlist_token');
+		const waitlistDate = urlParams.get('waitlist_date');
+		const waitlistTime = urlParams.get('waitlist_time');
+		if (waitlistToken && waitlistDate && waitlistTime) {
+			bookingState.waitlistToken = waitlistToken;
+			bookingState.selectedDate = waitlistDate;
+			bookingState.selectedTime = waitlistTime;
+			bindEvents();
+			loadDateAvailability();
+			showStep(4);
+			const notice = $('#pn-tasks-manager-waitlist-offer-notice');
+			notice.text((pnTasksManagerBooking.i18n.waitlistOfferNotice || 'A waitlist slot opened up for you:') + ' ' + waitlistDate + ' ' + waitlistTime);
+			notice.removeClass('pn-tasks-manager-booking-hidden');
+			return;
+		}
+
 		// Show first step
 		showStep(1);
 
@@ -95,6 +116,14 @@
 
 		// Time slot selection
 		$(document).on('click', '.pn-tasks-manager-booking-timeslot.available:not(.disabled)', handleTimeSelect);
+
+		// Waitlist: fully booked days and full slots are selectable
+		// for joining the waitlist (when enabled).
+		if (pnTasksManagerBooking.waitlistEnabled) {
+			$(document).on('click', '.pn-tasks-manager-booking-calendar-day.fully-booked:not(.disabled)', handleDateSelect);
+			$(document).on('click', '.pn-tasks-manager-booking-timeslot.booked', handleWaitlistTimeSelect);
+			$(document).on('click', '#pn-tasks-manager-waitlist-join-btn', handleWaitlistJoin);
+		}
 
 		// Form submission
 		$(document).on('submit', '#pn-tasks-manager-booking-form', handleFormSubmit);
@@ -448,6 +477,88 @@
 
 			container.append(slotElement);
 		});
+
+		renderWaitlistBox(containerWrapper);
+	}
+
+	// Waitlist box under the slots, shown when the waitlist is
+	// enabled and at least one slot that day is full.
+	function renderWaitlistBox(containerWrapper) {
+		if (!pnTasksManagerBooking.waitlistEnabled) return;
+		const hasBooked = (bookingState.availableSlots || []).some(slot => !slot.available);
+		if (!hasBooked) return;
+		const i18n = pnTasksManagerBooking.i18n;
+		const box = $('<div id="pn-tasks-manager-waitlist-box" class="pn-tasks-manager-waitlist-box"></div>');
+		box.append($('<h3>').text(i18n.waitlistTitle || 'Join the waitlist'));
+		box.append($('<p>').text(i18n.waitlistIntro || ''));
+		box.append($('<p id="pn-tasks-manager-waitlist-selected" class="pn-tasks-manager-waitlist-selected">')
+			.text(bookingState.waitlistTime
+				? (bookingState.selectedDate + ' ' + bookingState.waitlistTime)
+				: (i18n.waitlistSelectSlot || '')));
+		// Honeypot, same field name the server checks for bookings.
+		const honeypot = $('<div style="position:absolute;left:-9999px;" aria-hidden="true"></div>');
+		honeypot.append($('<input type="text" id="pn-tasks-manager-waitlist-website" name="pn_tasks_website" value="" tabindex="-1" autocomplete="off">'));
+		box.append(honeypot);
+		box.append($('<input type="text" id="pn-tasks-manager-waitlist-name" class="pn-tasks-manager-booking-form-input" autocomplete="name">')
+			.attr('placeholder', i18n.waitlistName || 'Name (optional)'));
+		box.append($('<input type="email" id="pn-tasks-manager-waitlist-email" class="pn-tasks-manager-booking-form-input" autocomplete="email" required>')
+			.attr('placeholder', i18n.waitlistEmail || 'Email'));
+		const consentLabel = $('<label class="pn-tasks-manager-booking-form-checkbox"></label>');
+		consentLabel.append($('<input type="checkbox" id="pn-tasks-manager-waitlist-consent" value="yes">'));
+		consentLabel.append(document.createTextNode(' ' + (i18n.waitlistConsent || '')));
+		box.append(consentLabel);
+		box.append($('<button type="button" id="pn-tasks-manager-waitlist-join-btn" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary">')
+			.text(i18n.waitlistJoin || 'Join waitlist'));
+		box.append($('<p id="pn-tasks-manager-waitlist-message" role="status"></p>'));
+		containerWrapper.append(box);
+	}
+
+	function handleWaitlistTimeSelect(e) {
+		bookingState.waitlistTime = $(e.currentTarget).data('time');
+		$('.pn-tasks-manager-booking-timeslot.booked').removeClass('waitlist-selected');
+		$(e.currentTarget).addClass('waitlist-selected');
+		$('#pn-tasks-manager-waitlist-selected').text(bookingState.selectedDate + ' ' + bookingState.waitlistTime);
+	}
+
+	function handleWaitlistJoin() {
+		const i18n = pnTasksManagerBooking.i18n;
+		const message = $('#pn-tasks-manager-waitlist-message');
+		const email = ($('#pn-tasks-manager-waitlist-email').val() || '').trim();
+		const consent = $('#pn-tasks-manager-waitlist-consent').is(':checked');
+		if (!bookingState.selectedDate || !bookingState.waitlistTime || !email || !consent) {
+			message.text(i18n.waitlistError || 'Please check the form and try again.');
+			return;
+		}
+		const button = $('#pn-tasks-manager-waitlist-join-btn');
+		button.prop('disabled', true);
+		$.ajax({
+			url: pnTasksManagerBooking.ajaxUrl,
+			method: 'POST',
+			data: {
+				action: 'pn_tasks_manager_ajax_nopriv',
+				pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_waitlist_join',
+				pn_tasks_manager_ajax_nopriv_nonce: pnTasksManagerBooking.nonce,
+				date: bookingState.selectedDate,
+				time: bookingState.waitlistTime,
+				name: ($('#pn-tasks-manager-waitlist-name').val() || '').trim(),
+				email: email,
+				consent: 'yes',
+				shortcode_id: $('#pn-tasks-manager-booking-shortcode-id').val(),
+				pn_tasks_website: $('#pn-tasks-manager-waitlist-website').val() || ''
+			},
+			success: function(response) {
+				if (response && response.success) {
+					message.text(response.message || i18n.waitlistJoined || '');
+				} else {
+					message.text((response && response.message) || i18n.waitlistError || '');
+					button.prop('disabled', false);
+				}
+			},
+			error: function() {
+				message.text(i18n.waitlistError || '');
+				button.prop('disabled', false);
+			}
+		});
 	}
 
 	// Handle time selection
@@ -528,6 +639,8 @@
 		bookingState.formData = {
 			name: $('#pn-tasks-manager-booking-name').val(),
 			email: $('#pn-tasks-manager-booking-email').val(),
+			phone: $('#pn-tasks-manager-booking-phone').val(),
+			whatsappOptIn: $('#pn-tasks-manager-booking-whatsapp-opt-in').is(':checked') ? 'yes' : '',
 			notes: $('#pn-tasks-manager-booking-notes').val()
 		};
 
@@ -552,12 +665,55 @@
 		$('#pn-tasks-manager-booking-summary-name').text(bookingState.formData.name);
 		$('#pn-tasks-manager-booking-summary-email').text(bookingState.formData.email);
 
+		if (bookingState.formData.phone) {
+			$('#pn-tasks-manager-booking-summary-phone').text(bookingState.formData.phone);
+			$('#pn-tasks-manager-booking-summary-phone-container').show();
+		} else {
+			$('#pn-tasks-manager-booking-summary-phone-container').hide();
+		}
+
 		if (bookingState.formData.notes) {
 			$('#pn-tasks-manager-booking-summary-notes').text(bookingState.formData.notes);
 			$('#pn-tasks-manager-booking-summary-notes-container').show();
 		} else {
 			$('#pn-tasks-manager-booking-summary-notes-container').hide();
 		}
+
+		renderPaymentOptions();
+	}
+
+	// Paid booking (WooCommerce): choices and prices come from the
+	// server (pnTasksManagerBooking.payment); the browser only sends
+	// back which option was picked.
+	function renderPaymentOptions() {
+		const payment = pnTasksManagerBooking.payment;
+		const wrap = $('#pn-tasks-manager-booking-payment');
+		if (!payment || bookingState.editMode) {
+			wrap.hide();
+			return;
+		}
+		const i18n = pnTasksManagerBooking.i18n;
+		const box = $('#pn-tasks-manager-booking-payment-options').empty();
+		let first = true;
+		function addOption(value, label) {
+			const id = 'pn-tasks-manager-payment-' + value;
+			const row = $('<p class="pn-tasks-manager-booking-payment-option"></p>');
+			const input = $('<input type="radio" name="pn_tasks_payment_choice">')
+				.attr('id', id).val(value).prop('checked', first);
+			const text = $('<label></label>').attr('for', id).text(' ' + label);
+			row.append(input).append(text);
+			box.append(row);
+			first = false;
+		}
+		if (payment.allow_credit && payment.logged_in && payment.credits_balance > 0) {
+			addOption('credit', i18n.useCredit + ' (' + payment.credits_balance + ' ' + i18n.creditsLeft + ')');
+		}
+		addOption('session', i18n.paySession + ': ' + payment.product_name + ' — ' + payment.price_html);
+		(payment.packs || []).forEach(function(pack) {
+			addOption('pack_' + pack.product_id, i18n.buyPack + ': ' + pack.name + ' (' + pack.credits + ' ' + i18n.sessions + ') — ' + pack.price_html);
+		});
+		wrap.show();
+		$('#pn-tasks-manager-booking-confirm-btn').text(i18n.payAndBook || i18n.confirm);
 	}
 
 	// Confirm and create/update appointment
@@ -573,14 +729,17 @@
 			time: bookingState.selectedTime,
 			name: bookingState.formData.name,
 			email: bookingState.formData.email,
+			phone: bookingState.formData.phone || '',
+			whatsapp_opt_in: bookingState.formData.whatsappOptIn || '',
 			notes: bookingState.formData.notes,
 			user_timezone: bookingState.userTimezone,
 			business_timezone: bookingState.businessTimezone,
 			shortcode_id: $('#pn-tasks-manager-booking-shortcode-id').val(),
-			require_approval: $('#pn-tasks-manager-booking-require-approval').val(),
-			notify_admin_email: $('#pn-tasks-manager-booking-notify-admin-email').val(),
-			admin_email_override: $('#pn-tasks-manager-booking-admin-email').val(),
-			page_url: window.location.href
+			booking_instance: $('.pn-tasks-manager-booking-container').data('booking-instance') || '',
+			pn_tasks_website: $('#pn-tasks-manager-booking-website').val() || '',
+			waitlist_token: bookingState.waitlistToken || '',
+			page_url: window.location.href,
+			payment_choice: $('input[name="pn_tasks_payment_choice"]:checked').val() || 'session'
 		};
 
 		// Collect custom field values
@@ -605,9 +764,12 @@
 			data.custom_fields = JSON.stringify(customFields);
 		}
 
-		// Add appointment ID if in edit mode
+		// Add appointment ID and management token if in edit mode
 		if (bookingState.editMode) {
 			data.appointment_id = bookingState.editingAppointmentId;
+			data.token = bookingState.editingAppointmentToken
+				|| new URLSearchParams(window.location.search).get('token')
+				|| '';
 		}
 
 		const errorMessage = bookingState.editMode ? pnTasksManagerBooking.i18n.errorUpdating : pnTasksManagerBooking.i18n.errorCreating;
@@ -617,6 +779,12 @@
 			method: 'POST',
 			data: data,
 			success: function(response) {
+				if (response && response.success && response.payment_required && response.redirect) {
+					// Last step: cart/checkout to pay. The slot is held
+					// server-side until the order is paid or expires.
+					window.location.href = response.redirect;
+					return;
+				}
 				if (response && response.success) {
 					// Update success message for edit mode
 					if (bookingState.editMode) {
@@ -734,8 +902,15 @@
 						name: appointment.user_name,
 						email: appointment.user_email,
 						phone: appointment.user_phone || '',
+						whatsappOptIn: appointment.whatsapp_opt_in === 'yes' ? 'yes' : '',
 						notes: appointment.notes || ''
 					};
+
+					$('#pn-tasks-manager-booking-name').val(appointment.user_name || '');
+					$('#pn-tasks-manager-booking-email').val(appointment.user_email || '');
+					$('#pn-tasks-manager-booking-phone').val(appointment.user_phone || '');
+					$('#pn-tasks-manager-booking-whatsapp-opt-in').prop('checked', appointment.whatsapp_opt_in === 'yes');
+					$('#pn-tasks-manager-booking-notes').val(appointment.notes || '');
 
 					// Hide existing appointments message
 					$('#pn-tasks-manager-existing-appointments').addClass('pn-tasks-manager-booking-hidden');
@@ -827,6 +1002,28 @@
 	// APPOINTMENT MANAGEMENT INTERFACE
 	// ========================================
 
+	// Only https URLs from the server are rendered as links in the
+	// management interface, always attribute-escaped.
+	function safeHttpsUrl(url) {
+		if (typeof url !== 'string') {
+			return '';
+		}
+		// External links must be https; the ICS download is
+		// same-origin and may be http on a local/dev site.
+		if (url.indexOf('https://') === 0 || url.indexOf(window.location.origin + '/') === 0) {
+			return url;
+		}
+		return '';
+	}
+
+	function escapeHtmlAttribute(value) {
+		return String(value)
+			.replace(/&/g, '&amp;')
+			.replace(/"/g, '&quot;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;');
+	}
+
 	/**
 	 * Load appointment management interface from email link
 	 */
@@ -909,6 +1106,14 @@
 						</div>
 					` : ''}
 				</div>
+
+				${appointment.status === 'confirmed' && (safeHttpsUrl(appointment.video_url) || safeHttpsUrl(appointment.whatsapp_url) || safeHttpsUrl(appointment.ics_url)) ? `
+				<div class="pn-tasks-manager-appointment-actions">
+					${safeHttpsUrl(appointment.video_url) ? `<a class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary" href="${escapeHtmlAttribute(appointment.video_url)}" target="_blank" rel="noopener noreferrer">${pnTasksManagerBooking.i18n.joinVideoCall || 'Join video call'}</a>` : ''}
+					${safeHttpsUrl(appointment.whatsapp_url) ? `<a class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-secondary" href="${escapeHtmlAttribute(appointment.whatsapp_url)}" target="_blank" rel="noopener noreferrer">${pnTasksManagerBooking.i18n.messageOnWhatsApp || 'Message us on WhatsApp'}</a>` : ''}
+					${safeHttpsUrl(appointment.ics_url) ? `<a class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-secondary" href="${escapeHtmlAttribute(appointment.ics_url)}">${pnTasksManagerBooking.i18n.addToCalendar || 'Add to calendar (.ics)'}</a>` : ''}
+				</div>
+				` : ''}
 
 				<div class="pn-tasks-manager-appointment-actions">
 					<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary" id="pn-tasks-manager-edit-appointment-btn">
@@ -1009,6 +1214,7 @@
 			name: appointment.user_name,
 			email: appointment.user_email,
 			phone: appointment.user_phone || '',
+			whatsappOptIn: appointment.whatsapp_opt_in === 'yes' ? 'yes' : '',
 			notes: appointment.notes || ''
 		};
 
